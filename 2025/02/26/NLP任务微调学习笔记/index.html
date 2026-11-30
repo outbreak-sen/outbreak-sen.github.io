@@ -197,7 +197,7 @@
 <li>unigram（Bigbird，T5，XLNet）：初始化一个很大的词表，尝试删减然后计算unigram loss，然后使unigramloss下降的不大就山调，逐步删减</li>
 </ol>
 <p><strong>每个模型都有对应的分词器，每个模型的tokenizer不一样，不能随便换</strong>，可查看https://huggingface.co/spaces/Xenova/the-tokenizer-playground看tokenizer的分词效果</p>
-<style>.ngvfxgkhabnc{zoom:50%;}</style><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2025/02/26/NLP%E4%BB%BB%E5%8A%A1%E5%BE%AE%E8%B0%83%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/image-20250303114108026.png" class="ngvfxgkhabnc" alt="image-20250303114108026">
+<style>.amffrwutqesv{zoom:50%;}</style><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2025/02/26/NLP%E4%BB%BB%E5%8A%A1%E5%BE%AE%E8%B0%83%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/image-20250303114108026.png" class="amffrwutqesv" alt="image-20250303114108026">
 <h2 id="构建词表">构建词表</h2>
 <p><strong>词表（Vocabulary）是通过使用 Tokenizer 对训练语料进行处理后获得的词（或子词、字符等）与 token 的对应关系。词表中已经定义了 token 与 ID 的映射关系。</strong></p>
 <p><strong>如果你的模型微调任务中已经有一个预训练的 对应Tokenizer，那么这个 Tokenizer 其实包含了对应的词表，那么不需要重新构建词表！</strong></p>
@@ -217,7 +217,7 @@
 <h2 id="如何embedding">如何embedding</h2>
 <p>embedding：做完分词后获得是一堆数字，<strong>embedding现在都成为transformer算法，不用自己来写这部分数据预处理的一部分，所以不用写了</strong></p>
 <p>Embedding layer的作用是将离散的 token ID 映射为连续的向量表示。这些向量通常是可训练的，模型会在训练过程中学习如何将每个 token ID 映射到一个有意义的向量空间中。比如说一个句子里的一个词的向量 是 这个词的token + 词的位置编码</p>
-<style>.qivsesbubhvr{zoom:50%;}</style><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2025/02/26/NLP%E4%BB%BB%E5%8A%A1%E5%BE%AE%E8%B0%83%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/image-20250303113929963.png" class="qivsesbubhvr" alt="image-20250303113929963">
+<style>.mdxqkdgrdhfy{zoom:50%;}</style><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/2025/02/26/NLP%E4%BB%BB%E5%8A%A1%E5%BE%AE%E8%B0%83%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/image-20250303113929963.png" class="mdxqkdgrdhfy" alt="image-20250303113929963">
 <h1>将数据变为数据集（太重点的）</h1>
 <p>AI需要的是问答对数据集，也就是一个数据集里要有问题和答案</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">‘instruction’:这里要有问题</span><br><span class="line">‘input’:这里要有一个数据,</span><br><span class="line">‘output’:这里需要获得输出是什么</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
