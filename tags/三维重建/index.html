@@ -2,16 +2,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>研究笔记 | 侯博森 · Bosen Hou</title>
-<meta name="description" content="侯博森，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
-<meta name="author" content="侯博森"><meta name="theme-color" content="#f8f9fc">
-<meta property="og:type" content="website"><meta property="og:title" content="侯博森 · Bosen Hou">
-<meta property="og:description" content="侯博森，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
-<meta property="og:image" content="https://outbreak-sen.github.io/assets/portrait.jpg">
+<title>研究笔记 | HouPossion</title>
+<meta name="description" content="HouPossion，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
+<meta name="author" content="HouPossion"><meta name="theme-color" content="#fbf5e9">
+<meta property="og:type" content="website"><meta property="og:title" content="HouPossion">
+<meta property="og:description" content="HouPossion，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
 <link rel="canonical" href="https://outbreak-sen.github.io/tags/三维重建/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="alternate" type="application/atom+xml" title="侯博森 · Bosen Hou" href="/atom.xml">
+<link rel="alternate" type="application/atom+xml" title="HouPossion" href="/atom.xml">
 <link rel="stylesheet" href="/css/academic.css">
+<link rel="stylesheet" href="/css/alchemy.css">
 
 
 <script defer src="/js/academic.js"></script>
@@ -19,7 +19,7 @@
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="/" aria-label="侯博森 首页"><span class="brand-mark">bh<span>.</span></span><span class="brand-name">Bosen Hou<span>RESEARCH & NOTES</span></span></a>
+<a class="brand" href="/" aria-label="HouPossion 首页"><span class="brand-mark">hp<span>.</span></span><span class="brand-name">HouPossion<span>RESEARCH & NOTES</span></span></a>
 <button class="menu-toggle icon-button" aria-controls="main-nav" aria-expanded="false" aria-label="展开导航">☰</button>
 <nav id="main-nav" class="main-nav" aria-label="主导航">
 
@@ -49,13 +49,13 @@
 <div class="note-date"><time datetime="2025-12-03">2025.12.03</time><span>论文阅读</span></div>
 <div class="note-main"><a class="note-title" href="/2025/12/03/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_MeshRCNN/">MeshRCNN</a><p>本文提出 Mesh R-CNN 系统，将 2D 目标感知与 3D 形状预测相结合。该系统基于 Mask R-CNN 扩展，新增 mesh 预测分支，通过 “体素预测→mesh 转换→图卷积细化” 的混合流程，输出具有灵活拓扑结构的</p><div class="note-meta"><span class="topic-dot"></span><span>三维表示</span><span class="meta-separator">·</span><span>8 分钟阅读</span></div></div><a class="note-arrow" href="/2025/12/03/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_MeshRCNN/" aria-label="阅读 MeshRCNN">↗</a>
 </article>
-<article class="note-row" data-note data-title="pixel2mesh++" data-type="论文阅读" data-topic="三维表示" data-keywords="三维表示 mesh 三维重建">
-<div class="note-date"><time datetime="2025-12-03">2025.12.03</time><span>论文阅读</span></div>
-<div class="note-main"><a class="note-title" href="/2025/12/03/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_Pixel2Mesh++/">Pixel2Mesh++</a><p>本文提出一种基于图卷积神经网络的框架，从少量多视角 RGB 图像（带或不带相机姿态）生成 3D 网格模型。该方法不直接构建图像到 3D 形状的映射，而是通过多视图变形网络（MDN）迭代优化粗网格形状。MDN 受传统多视图几何方法启</p><div class="note-meta"><span class="topic-dot"></span><span>三维表示</span><span class="meta-separator">·</span><span>9 分钟阅读</span></div></div><a class="note-arrow" href="/2025/12/03/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_Pixel2Mesh++/" aria-label="阅读 Pixel2Mesh++">↗</a>
-</article>
 <article class="note-row" data-note data-title="pixel2mesh" data-type="论文阅读" data-topic="三维表示" data-keywords="三维表示 mesh 三维重建">
 <div class="note-date"><time datetime="2025-12-03">2025.12.03</time><span>论文阅读</span></div>
 <div class="note-main"><a class="note-title" href="/2025/12/03/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_Pixel2Mesh/">Pixel2Mesh</a><p>本文提出了一种端到端的深度学习框架，能够从单张彩色图像直接生成物体的三维三角网格模型。与以往生成体素或点云的方法不同，本工作直接在基于图的卷积神经网络中表示三维网格，通过逐步变形一个椭球体来产生正确的几何形状，并利用从输入图像中提</p><div class="note-meta"><span class="topic-dot"></span><span>三维表示</span><span class="meta-separator">·</span><span>8 分钟阅读</span></div></div><a class="note-arrow" href="/2025/12/03/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_Pixel2Mesh/" aria-label="阅读 Pixel2Mesh">↗</a>
+</article>
+<article class="note-row" data-note data-title="pixel2mesh++" data-type="论文阅读" data-topic="三维表示" data-keywords="三维表示 mesh 三维重建">
+<div class="note-date"><time datetime="2025-12-03">2025.12.03</time><span>论文阅读</span></div>
+<div class="note-main"><a class="note-title" href="/2025/12/03/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_Pixel2Mesh++/">Pixel2Mesh++</a><p>本文提出一种基于图卷积神经网络的框架，从少量多视角 RGB 图像（带或不带相机姿态）生成 3D 网格模型。该方法不直接构建图像到 3D 形状的映射，而是通过多视图变形网络（MDN）迭代优化粗网格形状。MDN 受传统多视图几何方法启</p><div class="note-meta"><span class="topic-dot"></span><span>三维表示</span><span class="meta-separator">·</span><span>9 分钟阅读</span></div></div><a class="note-arrow" href="/2025/12/03/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_Pixel2Mesh++/" aria-label="阅读 Pixel2Mesh++">↗</a>
 </article>
 <article class="note-row" data-note data-title="transformerfusion" data-type="论文阅读" data-topic="三维表示" data-keywords="三维表示 mesh 三维重建">
 <div class="note-date"><time datetime="2025-12-03">2025.12.03</time><span>论文阅读</span></div>
@@ -63,7 +63,7 @@
 </article>
 </div><nav class="pagination" aria-label="分页"><span class="page-number current">1</span></nav></div>
 </main>
-<footer class="site-footer"><div class="footer-inner"><div><a class="footer-name" href="/">侯博森 <span>/ Bosen Hou</span></a><p>理解几何，记录探索。</p></div><div class="footer-links"><a href="/archives/">时间归档</a><a href="/tags/">全部标签</a><a href="/atom.xml">RSS</a><a href="/about/#contact">联系我</a></div><p class="footer-credit">© 2026 Bosen Hou<br>Built with Hexo · Academic</p></div></footer>
+<footer class="site-footer"><div class="footer-inner"><div><a class="footer-name" href="/">HouPossion</a><p>理解几何，记录探索。</p></div><div class="footer-links"><a href="/archives/">时间归档</a><a href="/tags/">全部标签</a><a href="/atom.xml">RSS</a><a href="/about/#contact">联系我</a></div><p class="footer-credit">© 2026 HouPossion<br>Built with Hexo · Academic</p></div></footer>
 
 <dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
   <div class="search-dialog-head"><h2 id="search-title">搜索研究笔记</h2><button class="icon-button" data-close-search aria-label="关闭搜索">×</button></div>

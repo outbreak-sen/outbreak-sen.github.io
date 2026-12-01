@@ -2,16 +2,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>使用OBS上传大文件并再modelArts服务器上访问 | 侯博森 · Bosen Hou</title>
-<meta name="description" content="侯博森，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
-<meta name="author" content="侯博森"><meta name="theme-color" content="#f8f9fc">
+<title>使用OBS上传大文件并再modelArts服务器上访问 | HouPossion</title>
+<meta name="description" content="HouPossion，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
+<meta name="author" content="HouPossion"><meta name="theme-color" content="#fbf5e9">
 <meta property="og:type" content="article"><meta property="og:title" content="使用OBS上传大文件并再modelArts服务器上访问">
-<meta property="og:description" content="侯博森，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
-<meta property="og:image" content="https://outbreak-sen.github.io/assets/portrait.jpg">
+<meta property="og:description" content="HouPossion，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
 <link rel="canonical" href="https://outbreak-sen.github.io/2025/08/06/使用OBS上传大文件并再modelArts服务器上访问/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="alternate" type="application/atom+xml" title="侯博森 · Bosen Hou" href="/atom.xml">
+<link rel="alternate" type="application/atom+xml" title="HouPossion" href="/atom.xml">
 <link rel="stylesheet" href="/css/academic.css">
+<link rel="stylesheet" href="/css/alchemy.css">
 <link rel="stylesheet" href="/vendor/katex/katex.min.css">
 
 <script defer src="/js/academic.js"></script>
@@ -19,7 +19,7 @@
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="/" aria-label="侯博森 首页"><span class="brand-mark">bh<span>.</span></span><span class="brand-name">Bosen Hou<span>RESEARCH & NOTES</span></span></a>
+<a class="brand" href="/" aria-label="HouPossion 首页"><span class="brand-mark">hp<span>.</span></span><span class="brand-name">HouPossion<span>RESEARCH & NOTES</span></span></a>
 <button class="menu-toggle icon-button" aria-controls="main-nav" aria-expanded="false" aria-label="展开导航">☰</button>
 <nav id="main-nav" class="main-nav" aria-label="主导航">
 
@@ -37,12 +37,12 @@
 <button class="search-trigger" data-open-search aria-label="搜索笔记"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
 </div></header>
 
-<main id="main"><div class="container post-container"><nav class="breadcrumbs" aria-label="面包屑"><a href="/notes/">研究笔记</a><span>/</span><a href="/notes/?topic=%E7%A7%91%E7%A0%94%E5%B7%A5%E7%A8%8B">科研工程</a></nav><header class="post-header"><p class="eyebrow">工具指南 / 科研工程</p><h1>使用OBS上传大文件并再modelArts服务器上访问</h1><div class="post-meta"><span>侯博森</span><span>发布于 <time datetime="2025-08-06">2025.08.06</time></span><span>12 分钟阅读</span></div><div class="post-tags"><a href="/tags/%E7%A7%91%E7%A0%94%E5%B7%A5%E7%A8%8B/"># 科研工程</a></div></header>
+<main id="main"><div class="container post-container"><nav class="breadcrumbs" aria-label="面包屑"><a href="/notes/">研究笔记</a><span>/</span><a href="/notes/?topic=%E7%A7%91%E7%A0%94%E5%B7%A5%E7%A8%8B">科研工程</a></nav><header class="post-header"><p class="eyebrow">工具指南 / 科研工程</p><h1>使用OBS上传大文件并再modelArts服务器上访问</h1><div class="post-meta"><span>HouPossion</span><span>发布于 <time datetime="2025-08-06">2025.08.06</time></span><span>12 分钟阅读</span></div><div class="post-tags"><a href="/tags/%E7%A7%91%E7%A0%94%E5%B7%A5%E7%A8%8B/"># 科研工程</a></div></header>
 <div class="post-layout"><article class="post-body prose"><h1 id="使用OBS上传大文件并再modelArts服务器上访问">使用OBS上传大文件并再modelArts服务器上访问</h1>
 <h2 id="背景">背景</h2>
 <p>我需要在华为服务器上跑代码，数据集达45G，单次只能从本地上传100M，然后听说大文件通过OBS很方便，这里记录如何使用OBS来上传，看要求这里应该是只需要一个OBS的URL。</p>
 <p>在Notebook中可以通过调用ModelArts的Moxing接口或者SDK接口与OBS交互，将Notebook中的文件上传至OBS，或者下载OBS中的文件至Notebook中。MoXing是ModelArts自研的分布式训练加速框架，MoXing提供了一套文件对象API，可以用来读写OBS文件。</p>
-<img src="/assets/image-unavailable.svg" alt="image-20250805191214225" style="zoom:33%;" />
+
 <p><img src="/2025/08/06/%E4%BD%BF%E7%94%A8OBS%E4%B8%8A%E4%BC%A0%E5%A4%A7%E6%96%87%E4%BB%B6%E5%B9%B6%E5%86%8DmodelArts%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8A%E8%AE%BF%E9%97%AE/zh-cn_image_0000002089884510.png" alt="img"></p>
 <h2 id="首先学习obs的基本概念">首先学习OBS的基本概念</h2>
 <ol>
@@ -64,7 +64,7 @@
 <ol start="2">
 <li>
 <p>然后会下载一个CSV，我的CSV里是这样的，里面就是AK和SK</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">User Name,Access Key Id,Secret Access Key</span><br><span class="line">&quot;mindspore-houbosen&quot;,GK2KEZTVRRGWN2L9FQKT,lbKRy9E2PjmWsfv5kB39ck3lW3RV1pXpNmKlQ6Rv</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">User Name,Access Key Id,Secret Access Key</span><br><span class="line">&quot;mindspore-HouPossion&quot;,GK2KEZTVRRGWN2L9FQKT,lbKRy9E2PjmWsfv5kB39ck3lW3RV1pXpNmKlQ6Rv</span><br></pre></td></tr></table></figure>
 </li>
 <li>
 <p>点击概览获得endpoint</p>
@@ -88,7 +88,7 @@
 </tr>
 <tr>
 <td>User Name</td>
-<td>&quot;mindspore-houbosen&quot;</td>
+<td>&quot;mindspore-HouPossion&quot;</td>
 </tr>
 <tr>
 <td>Access Key Id(AK)</td>
@@ -138,7 +138,7 @@
 <div class="post-end"><span>— 本篇完 —</span><p>个人学习与研究记录。引用论文请以原文为准，欢迎交流与指正。</p></div><nav class="post-navigation" aria-label="前后文章"><a href="/2025/12/03/PP-LCNet/"><span>← 较新的笔记</span><strong>PP-LCNet</strong></a><a href="/2025/07/02/SMPL%E9%AA%A8%E9%AA%BC%E8%92%99%E7%9A%AE%E7%AE%97%E6%B3%95/"><span>较早的笔记 →</span><strong>SMPL骨骼蒙皮算法</strong></a></nav></article><aside class="post-aside"><div class="toc-box"><p class="eyebrow">ON THIS PAGE</p><details open><summary>文章目录</summary><nav aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8OBS%E4%B8%8A%E4%BC%A0%E5%A4%A7%E6%96%87%E4%BB%B6%E5%B9%B6%E5%86%8DmodelArts%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8A%E8%AE%BF%E9%97%AE"><span class="toc-text">使用OBS上传大文件并再modelArts服务器上访问</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%8C%E6%99%AF"><span class="toc-text">背景</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A6%96%E5%85%88%E5%AD%A6%E4%B9%A0obs%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">首先学习OBS的基本概念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%9B%E5%BB%BAobs%E6%A1%B6-%E5%AF%B9%E5%BA%94%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E9%87%8C%E7%9A%841"><span class="toc-text">创建OBS桶（对应基本概念里的1）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#obs%E7%9A%84%E4%BF%A1%E6%81%AF-%E5%AF%B9%E5%BA%94%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E9%87%8C%E7%9A%842"><span class="toc-text">OBS的信息（对应基本概念里的2）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8A%E4%BC%A0%E6%96%87%E4%BB%B6%E5%88%B0obs%E6%A1%B6-%E5%AF%B9%E5%BA%94%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E9%87%8C%E7%9A%843"><span class="toc-text">上传文件到OBS桶（对应基本概念里的3）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85%E5%92%8C%E9%85%8D%E7%BD%AEobsutil-%E9%9C%80%E8%A6%81%E8%BF%9B%E5%85%A5%E5%88%B0obsutil%E4%B8%AD%E4%BD%BF%E7%94%A8"><span class="toc-text">安装和配置OBSUtil（需要进入到obsutil中使用）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#notebook%E4%B8%8Eobs%E6%96%87%E4%BB%B6%E4%BA%A4%E4%BA%92-%E5%AF%B9%E5%BA%94%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E9%87%8C%E7%9A%844"><span class="toc-text">Notebook与OBS文件交互（对应基本概念里的4）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%B3%95%E4%B8%80%EF%BC%9A%E5%9C%A8notebook%E4%B8%AD%E9%80%9A%E8%BF%87moxing%E4%B8%8A%E4%BC%A0%E4%B8%8B%E8%BD%BDobs%E6%96%87%E4%BB%B6-%E6%8D%AE%E8%AF%B4%E6%9C%80%E6%96%B9%E4%BE%BF"><span class="toc-text">方法一：在Notebook中通过Moxing上传下载OBS文件（据说最方便）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%B3%95%E4%BA%8C%EF%BC%9A%E5%9C%A8notebook%E4%B8%AD%E9%80%9A%E8%BF%87modelarts-sdk%E4%B8%8A%E4%BC%A0%E4%B8%8B%E8%BD%BDobs%E6%96%87%E4%BB%B6"><span class="toc-text">方法二：在Notebook中通过ModelArts SDK上传下载OBS文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%B3%95%E4%B8%89%EF%BC%9A%E5%9C%A8notebook%E4%B8%AD%E9%80%9A%E8%BF%87obsutil%E4%B8%8A%E4%BC%A0%E4%B8%8B%E8%BD%BDobs%E6%96%87%E4%BB%B6"><span class="toc-text">方法三：在Notebook中通过OBSutil上传下载OBS文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%B3%95%E5%9B%9B%EF%BC%9A%E5%9C%A8notebook%E4%B8%AD%E4%BD%BF%E7%94%A8obs-sdk%E4%B8%8A%E4%BC%A0%E4%B8%8B%E8%BD%BDobs%E6%96%87%E4%BB%B6"><span class="toc-text">方法四：在Notebook中使用OBS SDK上传下载OBS文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%98%E6%9C%89%E4%B8%A4%E4%B8%AA%E6%96%B9%E6%B3%95%E6%98%AF%E9%80%9A%E8%BF%87notenook%E6%8E%A7%E5%88%B6%E5%8F%B0%E5%92%8Cobsbrowser"><span class="toc-text">还有两个方法是通过notenook控制台和OBSBrowser+</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE"><span class="toc-text">参考文献</span></a></li></ol></li></ol></nav></details><a class="toc-back" href="/notes/">← 返回笔记库</a></div></aside></div></div>
 <dialog id="image-viewer" class="image-viewer" aria-label="查看大图"><button class="icon-button" data-close-image aria-label="关闭大图">×</button><div class="image-viewer-stage"></div><p></p></dialog>
 </main>
-<footer class="site-footer"><div class="footer-inner"><div><a class="footer-name" href="/">侯博森 <span>/ Bosen Hou</span></a><p>理解几何，记录探索。</p></div><div class="footer-links"><a href="/archives/">时间归档</a><a href="/tags/">全部标签</a><a href="/atom.xml">RSS</a><a href="/about/#contact">联系我</a></div><p class="footer-credit">© 2026 Bosen Hou<br>Built with Hexo · Academic</p></div></footer>
+<footer class="site-footer"><div class="footer-inner"><div><a class="footer-name" href="/">HouPossion</a><p>理解几何，记录探索。</p></div><div class="footer-links"><a href="/archives/">时间归档</a><a href="/tags/">全部标签</a><a href="/atom.xml">RSS</a><a href="/about/#contact">联系我</a></div><p class="footer-credit">© 2026 HouPossion<br>Built with Hexo · Academic</p></div></footer>
 
 <dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
   <div class="search-dialog-head"><h2 id="search-title">搜索研究笔记</h2><button class="icon-button" data-close-search aria-label="关闭搜索">×</button></div>

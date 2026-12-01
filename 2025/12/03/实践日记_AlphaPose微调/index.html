@@ -2,16 +2,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践日记_AlphaPose微调 | 侯博森 · Bosen Hou</title>
-<meta name="description" content="侯博森，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
-<meta name="author" content="侯博森"><meta name="theme-color" content="#f8f9fc">
+<title>实践日记_AlphaPose微调 | HouPossion</title>
+<meta name="description" content="HouPossion，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
+<meta name="author" content="HouPossion"><meta name="theme-color" content="#fbf5e9">
 <meta property="og:type" content="article"><meta property="og:title" content="实践日记_AlphaPose微调">
-<meta property="og:description" content="侯博森，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
-<meta property="og:image" content="https://outbreak-sen.github.io/assets/portrait.jpg">
+<meta property="og:description" content="HouPossion，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
 <link rel="canonical" href="https://outbreak-sen.github.io/2025/12/03/实践日记_AlphaPose微调/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="alternate" type="application/atom+xml" title="侯博森 · Bosen Hou" href="/atom.xml">
+<link rel="alternate" type="application/atom+xml" title="HouPossion" href="/atom.xml">
 <link rel="stylesheet" href="/css/academic.css">
+<link rel="stylesheet" href="/css/alchemy.css">
 <link rel="stylesheet" href="/vendor/katex/katex.min.css">
 
 <script defer src="/js/academic.js"></script>
@@ -19,7 +19,7 @@
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="/" aria-label="侯博森 首页"><span class="brand-mark">bh<span>.</span></span><span class="brand-name">Bosen Hou<span>RESEARCH & NOTES</span></span></a>
+<a class="brand" href="/" aria-label="HouPossion 首页"><span class="brand-mark">hp<span>.</span></span><span class="brand-name">HouPossion<span>RESEARCH & NOTES</span></span></a>
 <button class="menu-toggle icon-button" aria-controls="main-nav" aria-expanded="false" aria-label="展开导航">☰</button>
 <nav id="main-nav" class="main-nav" aria-label="主导航">
 
@@ -37,7 +37,7 @@
 <button class="search-trigger" data-open-search aria-label="搜索笔记"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
 </div></header>
 
-<main id="main"><div class="container post-container"><nav class="breadcrumbs" aria-label="面包屑"><a href="/notes/">研究笔记</a><span>/</span><a href="/notes/?topic=%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a></nav><header class="post-header"><p class="eyebrow">实验实践 / 深度学习</p><h1>AlphaPose微调</h1><div class="post-meta"><span>侯博森</span><span>发布于 <time datetime="2025-12-03">2025.12.03</time></span><span>16 分钟阅读</span></div><div class="post-tags"><a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"># 深度学习</a></div></header>
+<main id="main"><div class="container post-container"><nav class="breadcrumbs" aria-label="面包屑"><a href="/notes/">研究笔记</a><span>/</span><a href="/notes/?topic=%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a></nav><header class="post-header"><p class="eyebrow">实验实践 / 深度学习</p><h1>AlphaPose微调</h1><div class="post-meta"><span>HouPossion</span><span>发布于 <time datetime="2025-12-03">2025.12.03</time></span><span>16 分钟阅读</span></div><div class="post-tags"><a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"># 深度学习</a></div></header>
 <div class="post-layout"><article class="post-body prose"><h1 id="AlphaPose-finetune和自定义关键点">AlphaPose_finetune和自定义关键点</h1>
 <p>我有以下几个目标</p>
 <ul>
@@ -96,12 +96,12 @@
 </ol>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">CUDA_VISIBLE_DEVICES=4 python demo_inference.py --cfg configs/coco22/resnet/a256x192_res152_lr1e-3_1x-duc.yaml  --detector yolox-s  --checkpoint exp/0517res152num22-a256x192_res152_lr1e-3_1x-duc.yaml/model_199.pth --video example2024012900025/202401290002_Miqus_5_28519.avi --outdir example2024012900025/0518num22pretrainedRes152posetrackYolos --pose_track --save_video --vis_fast</span><br></pre></td></tr></table></figure>
 <h1 id="报错">报错</h1>
-<p>[ WARN:0@21.180] global loadsave.cpp:241 findDecoder imread_('/home/houbosen/coco0606/val2017/000000080079.jpg'): can't open/read file: check file path/integrity</p>
+<p>[ WARN:0@21.180] global loadsave.cpp:241 findDecoder imread_('/home/HouPossion/coco0606/val2017/000000080079.jpg'): can't open/read file: check file path/integrity</p>
 <p>每次训练删除exp/json/test_det_yolo.json</p>
 <div class="post-end"><span>— 本篇完 —</span><p>个人学习与研究记录。引用论文请以原文为准，欢迎交流与指正。</p></div><nav class="post-navigation" aria-label="前后文章"><a href="/2025/12/03/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0_%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%85%A5%E9%97%A8%E5%87%A0%E4%B8%AA%E5%B8%B8%E8%A7%81%E7%9A%84%E6%A6%82%E5%BF%B5/"><span>← 较新的笔记</span><strong>深度学习入门几个常见的概念</strong></a><a href="/2025/12/03/%E5%AE%9E%E8%B7%B5%E6%97%A5%E8%AE%B0_YOLOX%E8%AE%AD%E7%BB%83%E6%97%A5%E8%AE%B0/"><span>较早的笔记 →</span><strong>YOLOX训练日记</strong></a></nav></article><aside class="post-aside"><div class="toc-box"><p class="eyebrow">ON THIS PAGE</p><details open><summary>文章目录</summary><nav aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#AlphaPose-finetune%E5%92%8C%E8%87%AA%E5%AE%9A%E4%B9%89%E5%85%B3%E9%94%AE%E7%82%B9"><span class="toc-text">AlphaPose_finetune和自定义关键点</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86%E5%87%86%E5%A4%87"><span class="toc-text">数据集准备</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#mscoco"><span class="toc-text">MSCOCO</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BE%AE%E8%B0%83%E8%AE%AD%E7%BB%83train-py"><span class="toc-text">微调训练train.py</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BF%AE%E6%94%B9yolo%E6%A3%80%E6%B5%8B%E9%83%A8%E5%88%86%E8%AE%A9%E4%BB%96%E8%83%BD%E5%A4%9F%E5%8F%AA%E8%AF%86%E5%88%AB%E6%9F%90%E4%B8%80%E4%B8%AA%E4%BA%BA"><span class="toc-text">修改yolo检测部分让他能够只识别某一个人</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%85%B3%E8%8A%82%E7%82%B9%E4%B8%AA%E6%95%B0%EF%BC%8C%E5%BE%AE%E8%B0%83%E8%AE%AD%E7%BB%83%E4%B8%80%E4%B8%AA%E6%96%B0%E7%BD%91%E7%BB%9C"><span class="toc-text">自定义关节点个数，微调训练一个新网络</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%8A%A5%E9%94%99"><span class="toc-text">报错</span></a></li></ol></nav></details><a class="toc-back" href="/notes/">← 返回笔记库</a></div></aside></div></div>
 <dialog id="image-viewer" class="image-viewer" aria-label="查看大图"><button class="icon-button" data-close-image aria-label="关闭大图">×</button><div class="image-viewer-stage"></div><p></p></dialog>
 </main>
-<footer class="site-footer"><div class="footer-inner"><div><a class="footer-name" href="/">侯博森 <span>/ Bosen Hou</span></a><p>理解几何，记录探索。</p></div><div class="footer-links"><a href="/archives/">时间归档</a><a href="/tags/">全部标签</a><a href="/atom.xml">RSS</a><a href="/about/#contact">联系我</a></div><p class="footer-credit">© 2026 Bosen Hou<br>Built with Hexo · Academic</p></div></footer>
+<footer class="site-footer"><div class="footer-inner"><div><a class="footer-name" href="/">HouPossion</a><p>理解几何，记录探索。</p></div><div class="footer-links"><a href="/archives/">时间归档</a><a href="/tags/">全部标签</a><a href="/atom.xml">RSS</a><a href="/about/#contact">联系我</a></div><p class="footer-credit">© 2026 HouPossion<br>Built with Hexo · Academic</p></div></footer>
 
 <dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
   <div class="search-dialog-head"><h2 id="search-title">搜索研究笔记</h2><button class="icon-button" data-close-search aria-label="关闭搜索">×</button></div>

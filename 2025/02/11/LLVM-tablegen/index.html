@@ -2,16 +2,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLVM tablegen | 侯博森 · Bosen Hou</title>
-<meta name="description" content="侯博森，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
-<meta name="author" content="侯博森"><meta name="theme-color" content="#f8f9fc">
+<title>LLVM tablegen | HouPossion</title>
+<meta name="description" content="HouPossion，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
+<meta name="author" content="HouPossion"><meta name="theme-color" content="#fbf5e9">
 <meta property="og:type" content="article"><meta property="og:title" content="LLVM tablegen">
-<meta property="og:description" content="侯博森，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
-<meta property="og:image" content="https://outbreak-sen.github.io/assets/portrait.jpg">
+<meta property="og:description" content="HouPossion，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
 <link rel="canonical" href="https://outbreak-sen.github.io/2025/02/11/LLVM-tablegen/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="alternate" type="application/atom+xml" title="侯博森 · Bosen Hou" href="/atom.xml">
+<link rel="alternate" type="application/atom+xml" title="HouPossion" href="/atom.xml">
 <link rel="stylesheet" href="/css/academic.css">
+<link rel="stylesheet" href="/css/alchemy.css">
 <link rel="stylesheet" href="/vendor/katex/katex.min.css">
 
 <script defer src="/js/academic.js"></script>
@@ -19,7 +19,7 @@
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="/" aria-label="侯博森 首页"><span class="brand-mark">bh<span>.</span></span><span class="brand-name">Bosen Hou<span>RESEARCH & NOTES</span></span></a>
+<a class="brand" href="/" aria-label="HouPossion 首页"><span class="brand-mark">hp<span>.</span></span><span class="brand-name">HouPossion<span>RESEARCH & NOTES</span></span></a>
 <button class="menu-toggle icon-button" aria-controls="main-nav" aria-expanded="false" aria-label="展开导航">☰</button>
 <nav id="main-nav" class="main-nav" aria-label="主导航">
 
@@ -37,7 +37,7 @@
 <button class="search-trigger" data-open-search aria-label="搜索笔记"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
 </div></header>
 
-<main id="main"><div class="container post-container"><nav class="breadcrumbs" aria-label="面包屑"><a href="/notes/">研究笔记</a><span>/</span><a href="/notes/?topic=%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BC%96%E7%A8%8B">算法与编程</a></nav><header class="post-header"><p class="eyebrow">基础知识 / 算法与编程</p><h1>LLVM tablegen</h1><div class="post-meta"><span>侯博森</span><span>发布于 <time datetime="2025-02-11">2025.02.11</time></span><span>22 分钟阅读</span></div><div class="post-tags"><a href="/tags/%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BC%96%E7%A8%8B/"># 算法与编程</a><a href="/tags/LLVM/"># LLVM</a></div></header>
+<main id="main"><div class="container post-container"><nav class="breadcrumbs" aria-label="面包屑"><a href="/notes/">研究笔记</a><span>/</span><a href="/notes/?topic=%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BC%96%E7%A8%8B">算法与编程</a></nav><header class="post-header"><p class="eyebrow">基础知识 / 算法与编程</p><h1>LLVM tablegen</h1><div class="post-meta"><span>HouPossion</span><span>发布于 <time datetime="2025-02-11">2025.02.11</time></span><span>22 分钟阅读</span></div><div class="post-tags"><a href="/tags/%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BC%96%E7%A8%8B/"># 算法与编程</a><a href="/tags/LLVM/"># LLVM</a></div></header>
 <div class="post-layout"><article class="post-body prose"><h1 id="LLVM和LLVM-tablegen学习笔记">LLVM和LLVM tablegen学习笔记</h1>
 <h2 id="llvm介绍">LLVM介绍</h2>
 <p>LLVM 是一个跨平台（可在 Linux、Windows 和 Mac 上使用）C/C++ 编译器工具集，像 GCC一样。 LLVM 可以编译用  C、C++ 和 Objective-C 编写的代码。  LLVM 通过 libc++ 和 libc++ ABI 项目支持 C++11、C++14 和 C++17。 LLVM 还部分支持最新的 C++20 和 C++2b 标准。LLVM之所以优秀，在于以下几点：</p>
@@ -147,7 +147,7 @@
 <div class="post-end"><span>— 本篇完 —</span><p>个人学习与研究记录。引用论文请以原文为准，欢迎交流与指正。</p></div><nav class="post-navigation" aria-label="前后文章"><a href="/2025/02/13/FPV-ESC%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"><span>← 较新的笔记</span><strong>FPV ESC学习笔记</strong></a><a href="/2025/02/11/%E5%A4%A7%E6%81%92%E7%9B%B8%E6%9C%BA%E7%A1%AC%E8%A7%A6%E5%8F%91/"><span>较早的笔记 →</span><strong>大恒相机硬触发</strong></a></nav></article><aside class="post-aside"><div class="toc-box"><p class="eyebrow">ON THIS PAGE</p><details open><summary>文章目录</summary><nav aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#LLVM%E5%92%8CLLVM-tablegen%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0"><span class="toc-text">LLVM和LLVM tablegen学习笔记</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#llvm%E4%BB%8B%E7%BB%8D"><span class="toc-text">LLVM介绍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#llvm%E5%A6%82%E4%BD%95%E5%B7%A5%E4%BD%9C"><span class="toc-text">LLVM如何工作</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%88%91%E8%A6%81%E5%81%9A%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">我要做什么？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#llvm%E5%AE%89%E8%A3%85"><span class="toc-text">LLVM安装</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#apt%E5%AE%89%E8%A3%85"><span class="toc-text">apt安装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#cmake%E7%BC%96%E8%AF%91%E5%AE%89%E8%A3%85-%E8%BF%98%E6%B2%A1%E5%BF%85%E8%A6%81"><span class="toc-text">Cmake编译安装（还没必要）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#llvm%E8%AF%AD%E8%A8%80%E7%9A%84%E4%B8%80%E4%B8%AA%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8"><span class="toc-text">LLVM语言的一个快速入门</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AF%BB%E5%8F%96%E5%B9%B6%E6%89%93%E5%8D%B0%E5%87%BD%E6%95%B0%E5%90%8D%E7%A7%B0"><span class="toc-text">读取并打印函数名称</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E6%9F%A5%E7%9C%8Bir"><span class="toc-text">如何查看IR</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AF%B9%E4%B8%80%E4%B8%AA%E8%BF%90%E7%AE%97%E7%AC%A6%E8%BF%9B%E8%A1%8C%E9%87%8D%E6%96%B0%E7%BC%96%E5%86%99"><span class="toc-text">对一个运算符进行重新编写</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#llvm-tablegen-%E7%9A%84%E5%85%A5%E9%97%A8"><span class="toc-text">LLVM tablegen 的入门</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F"><span class="toc-text">使用方式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#td%E6%96%87%E4%BB%B6%E7%9A%84%E8%AF%AD%E6%B3%95"><span class="toc-text">td文件的语法</span></a></li></ol></li></ol></li></ol></nav></details><a class="toc-back" href="/notes/">← 返回笔记库</a></div></aside></div></div>
 <dialog id="image-viewer" class="image-viewer" aria-label="查看大图"><button class="icon-button" data-close-image aria-label="关闭大图">×</button><div class="image-viewer-stage"></div><p></p></dialog>
 </main>
-<footer class="site-footer"><div class="footer-inner"><div><a class="footer-name" href="/">侯博森 <span>/ Bosen Hou</span></a><p>理解几何，记录探索。</p></div><div class="footer-links"><a href="/archives/">时间归档</a><a href="/tags/">全部标签</a><a href="/atom.xml">RSS</a><a href="/about/#contact">联系我</a></div><p class="footer-credit">© 2026 Bosen Hou<br>Built with Hexo · Academic</p></div></footer>
+<footer class="site-footer"><div class="footer-inner"><div><a class="footer-name" href="/">HouPossion</a><p>理解几何，记录探索。</p></div><div class="footer-links"><a href="/archives/">时间归档</a><a href="/tags/">全部标签</a><a href="/atom.xml">RSS</a><a href="/about/#contact">联系我</a></div><p class="footer-credit">© 2026 HouPossion<br>Built with Hexo · Academic</p></div></footer>
 
 <dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
   <div class="search-dialog-head"><h2 id="search-title">搜索研究笔记</h2><button class="icon-button" data-close-search aria-label="关闭搜索">×</button></div>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 430" fill="none">
+<title>炼成阵与小铠甲</title>
+<g stroke="#a53b32" opacity=".65" transform="translate(250 204)">
+<circle r="163" stroke-width="1.5"/><circle r="151" stroke-width=".8"/><circle r="128" stroke-width="1.5"/>
+<path d="M0-150 130 75H-130Z M0 150-130-75H130Z" stroke-width="1"/>
+<path d="M-163 0H163M0-163V163" stroke-width=".6" stroke-dasharray="3 8"/>
+<circle r="103" stroke-dasharray="2 7"/>
+<g fill="#a53b32"><circle cx="0" cy="-157" r="4"/><circle cx="157" cy="0" r="4"/><circle cx="0" cy="157" r="4"/><circle cx="-157" cy="0" r="4"/></g>
+</g>
+<g fill="#947540" font-family="Georgia,serif" font-size="12" text-anchor="middle"><text x="250" y="23">✦</text><text x="68" y="210">III</text><text x="432" y="210">VI</text><text x="250" y="389">EQUIVALENT EXCHANGE</text></g>
+<ellipse cx="252" cy="330" rx="83" ry="10" fill="#543c2b" opacity=".1"/>
+<!-- A playful, original line illustration of a small suit of armor. -->
+<g stroke="#3a4144" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="m200 239-28 30-8 41 24 5 19-29M301 240l28 27 11 41-23 7-20-29" fill="#a9b2b3"/>
+<path d="m174 275 22 10m120 0 17-9"/>
+<path d="M205 292v34l29 4 12-30m19 1 12 29 27-4-2-36" fill="#6d7c81"/>
+<path d="m199 327 38 2v13h-43Zm74 2 38-2 6 15h-43Z" fill="#afb8b7"/>
+<path d="m202 234 48-14 53 14 9 62-60 21-61-21Z" fill="#a9b2b3"/>
+<path d="m202 237 48 14 53-14-7 38-45 12-43-12Z" fill="#ccd0c9"/>
+<path d="M251 252v32m-42 12 40 12 45-12"/>
+<path d="m223 145-34-43 4 65m84-21 36-43-7 67" fill="#a5b0b1"/>
+<path d="m191 160 31-24 58 1 31 25-4 62-26 24h-60l-28-23Z" fill="#b8c1be"/>
+<path d="m221 137 29-17 28 18-7 28h-41Z" fill="#d6d8c9"/>
+<path d="M250 120v-20l8-12 3 25" fill="#adb9b9"/>
+<path d="m201 179 42 9-2 13-34-7Zm99 0-42 9 2 13 34-7Z" fill="#313d42"/>
+<path d="m215 187 18 4m35 0 18-4" stroke="#edb259" stroke-width="3"/>
+<path d="m240 208 10-7 10 7-4 17h-12Z" fill="#7e8d8f"/>
+<path d="m220 220 6 14m12-1 1 7m23-7-1 7m13-20-6 14" stroke-width="2"/>
+<path d="m305 251 14 10 25-14 10 12-23 23-27-6" fill="#c2c9c3"/>
+<path d="m337 252 11-20 9 3-3 24" fill="#c2c9c3"/>
+<path d="m194 253-16 5-12-15-12 8 12 30 28-6" fill="#c2c9c3"/>
+</g>
+<g fill="#ad3c33"><path d="m135 132 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/><path d="m366 200 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/></g>
+<g transform="translate(315 75) rotate(9)"><rect width="87" height="35" rx="7" fill="#f4d788" stroke="#6d5633" stroke-width="1.5"/><text x="43.5" y="22" text-anchor="middle" fill="#60472e" font-family="sans-serif" font-size="12">炼成中 !</text></g>
+</svg>
