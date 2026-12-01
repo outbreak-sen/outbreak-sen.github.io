@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文阅读_PointPillars | 侯博森 · Bosen Hou</title>
+<meta name="description" content="侯博森，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
+<meta name="author" content="侯博森"><meta name="theme-color" content="#f8f9fc">
+<meta property="og:type" content="article"><meta property="og:title" content="论文阅读_PointPillars">
+<meta property="og:description" content="侯博森，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
+<meta property="og:image" content="https://outbreak-sen.github.io/assets/portrait.jpg">
+<link rel="canonical" href="https://outbreak-sen.github.io/2026/05/15/论文阅读_PointPillars/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="alternate" type="application/atom+xml" title="侯博森 · Bosen Hou" href="/atom.xml">
+<link rel="stylesheet" href="/css/academic.css">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+
+<script defer src="/js/academic.js"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="/" aria-label="侯博森 首页"><span class="brand-mark">bh<span>.</span></span><span class="brand-name">Bosen Hou<span>RESEARCH & NOTES</span></span></a>
+<button class="menu-toggle icon-button" aria-controls="main-nav" aria-expanded="false" aria-label="展开导航">☰</button>
+<nav id="main-nav" class="main-nav" aria-label="主导航">
+
+<a href="/" >首页</a>
+
+<a href="/publications/" >研究成果</a>
+
+<a href="/notes/" >研究笔记</a>
+
+<a href="/topics/" >专题导读</a>
+
+<a href="/about/" >关于我</a>
+
+</nav>
+<button class="search-trigger" data-open-search aria-label="搜索笔记"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+</div></header>
+
+<main id="main"><div class="container post-container"><nav class="breadcrumbs" aria-label="面包屑"><a href="/notes/">研究笔记</a><span>/</span><a href="/notes/?topic=%E4%B8%89%E7%BB%B4%E8%A1%A8%E7%A4%BA">三维表示</a></nav><header class="post-header"><p class="eyebrow">论文阅读 / 三维表示</p><h1>PointPillars</h1><div class="post-meta"><span>侯博森</span><span>发布于 <time datetime="2026-05-15">2026.05.15</time></span><span>11 分钟阅读</span></div><div class="post-tags"><a href="/tags/%E4%B8%89%E7%BB%B4%E8%A1%A8%E7%A4%BA/"># 三维表示</a></div></header>
+<div class="post-layout"><article class="post-body prose"><h1 id="PointPillars-Fast-Encoders-for-Object-Detection-from-Point-Clouds">PointPillars: Fast Encoders for Object Detection from Point Clouds</h1>
+<h2 id="基本信息">基本信息</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">项目</th>
+<th style="text-align:left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>论文标题</strong></td>
+<td style="text-align:left">PointPillars: Fast Encoders for Object Detection from Point Clouds</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>作者</strong></td>
+<td style="text-align:left">Alex H. Lang, Sourabh Vora, Holger Caesar, Lubing Zhou, Jiong Yang, Oscar Beijbom</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>作者单位</strong></td>
+<td style="text-align:left">nuTonomy (an APTIV company)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>时间</strong></td>
+<td style="text-align:left">2019 (CVPR 2019 接收)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>发表会议/期刊</strong></td>
+<td style="text-align:left">CVPR 2019</td>
+</tr>
+</tbody>
+</table>
+<h2 id="方法概览">方法概览</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">特点</th>
+<th style="text-align:left">文章性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>输入</strong></td>
+<td style="text-align:left">激光雷达点云</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>输出</strong></td>
+<td style="text-align:left">3D导向边界框 (车辆、行人、自行车)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>所属领域</strong></td>
+<td style="text-align:left">点云3D目标检测</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="摘要精简">摘要精简</h2>
+<p>针对自动驾驶点云目标检测任务，现有固定编码器速度快但精度低，学习型编码器精度高但推理慢。本文提出<strong>PointPillars</strong>，利用 PointNet 学习垂直柱体（Pillars）点云特征，仅用 2D 卷积构建端到端检测网络；可适配任意 2D 卷积检测架构，推理速度达  62Hz（较主流方法快 2-4 倍），快速版达 105Hz；仅用激光雷达数据，在 KITTI 的 BEV 和 3D 检测基准上超越含多模态融合的 SOTA 方法。</p>
+<hr>
+<h2 id="引言：出发点与动机">引言：出发点与动机</h2>
+<p>作者指出，将深度学习用于点云目标检测面临两个关键挑战：</p>
+<ol>
+<li><strong>稀疏性 vs 稠密性</strong>：点云是稀疏的3D表示，而图像是稠密的2D表示</li>
+<li><strong>3D vs 2D</strong>：点云是3D的，难以直接应用标准2D卷积网络</li>
+</ol>
+<p>现有方法的两难困境：</p>
+<ul>
+<li><strong>固定编码器</strong>（如MV3D、AVOD、PIXOR）：将点云投影至图像或鸟瞰图，采用<strong>固定手工特征编码器</strong>，无需训练、速度快，但泛化性差、精度低；</li>
+<li><strong>学习型编码器</strong>（如VoxelNet）：VoxelNet 等用体素 + 3D 卷积实现端到端学习，精度提升，但<strong>3D 卷积计算开销大</strong>，推理仅 4.4Hz，无法实时部署；SECOND 优化后仍保留 3D 卷积，速度仅 20Hz；</li>
+</ul>
+<p><strong>核心动机</strong>：设计一种既能端到端学习、又能仅用2D卷积的高效编码器，同时满足实时性要求。</p>
+<p>研究出发点：设计无需 3D 卷积、端到端可训练、适配点云稀疏性的高效编码器，同时消除 z 轴手动调参步骤，实现速度与精度的平衡。</p>
+<hr>
+<h2 id="创新点">创新点</h2>
+<h3 id="主要创新">主要创新</h3>
+<ol>
+<li><strong>Pillar编码方式</strong>：不采用3D voxel，而是将点云垂直投影为pillar（垂直列），避免手动调节垂直方向分箱/将点云按 xy 平面划分为垂直柱体，用 PointNet 学习柱体特征，<strong>全程仅用 2D 卷积</strong>，无 3D 卷积开销；编码器无需 z 轴手动分箱调参，适配多激光雷达 / 雷达点云，泛化性强；</li>
+<li><strong>全2D卷积架构</strong>：所有关键操作均可表示为2D卷积，GPU计算效率极高</li>
+<li><strong>PointNet简化版</strong>：每个pillar内对点进行特征学习，然后做max pooling，无需复杂3D卷积中间层</li>
+<li><strong>单阶段检测</strong>：采用SSD风格的检测头，简洁快速</li>
+</ol>
+<h3 id="3-2-相关工作对比及指出的问题">3.2 相关工作对比及指出的问题</h3>
+<ol>
+<li><strong>2D CNN 目标检测</strong>：Faster R-CNN、SSD、Focal Loss 等为图像检测 SOTA，但无法直接处理 3D 点云；</li>
+<li><strong>点云 3D 检测（3D 卷积类）</strong>：Vote3deep 等直接用 3D 卷积，精度低且推理慢（单帧 0.5s）；</li>
+<li><strong>投影 + 固定特征类</strong>：MV3D、AVOD、PIXOR 等投影点云至鸟瞰图，用手工特征，<strong>泛化性差、无法端到端训练</strong>；</li>
+<li>体素 + 学习特征类：
+<ul>
+<li>VoxelNet：体素 + PointNet+3D 卷积，端到端可训练，但<strong>3D 卷积导致推理极慢（4.4Hz）</strong>；</li>
+<li>Frustum PointNet：结合图像检测筛选点云，精度高，但<strong>多阶段设计，无法端到端训练</strong>；</li>
+<li>SECOND：优化 VoxelNet 稀疏性，速度提升至 20Hz，但<strong>仍保留 3D 卷积，计算瓶颈未消除</strong>。</li>
+</ul>
+</li>
+</ol>
+<p>PointPillars的优势：比所有LiDAR-only方法在速度和精度上均大幅超越，甚至超越融合方法（除行人外）。</p>
+<hr>
+<h2 id="网络架构">网络架构</h2>
+<p>完整pipeline分为三步：</p>
+<ol>
+<li>
+<p><strong>Pillar Feature Net (编码器)</strong></p>
+<ul>
+<li>将点云划分为pillar（垂直列）</li>
+<li>每个pillar内的点用简化PointNet编码</li>
+<li>输出 <code>(C, P)</code> 特征，再scatter回原位置形成 <code>(C, H, W)</code> 伪图像</li>
+</ul>
+</li>
+<li>
+<p><strong>Backbone (2D CNN)</strong></p>
+<ul>
+<li>两个子网络：top-down下采样 + upsampling上采样</li>
+<li>三个Block: Block1(S,4,C), Block2(2S,6,2C), Block3(4S,6,4C)</li>
+<li>上采样后拼接得到6C特征</li>
+</ul>
+</li>
+<li>
+<p><strong>Detection Head (SSD)</strong></p>
+<ul>
+<li>单阶段检测，用2D IoU匹配anchor</li>
+<li>回归3D框参数 <code>(x, y, z, w, l, h, θ)</code></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="数据预处理与点云稀疏性处理">数据预处理与点云稀疏性处理</h2>
+<h3 id="数据集">数据集</h3>
+<ul>
+<li><strong>KITTI目标检测基准</strong>：7481训练 + 7518测试</li>
+<li>实验划分：3712训练 / 3769验证 (Chen split)</li>
+<li>最终提交：6733训练 / 784验证</li>
+</ul>
+<h3 id="预处理步骤">预处理步骤</h3>
+<ol>
+<li>
+<p><strong>范围过滤</strong>：仅保留指定范围内的点</p>
+<ul>
+<li>车辆：x∈[0,70.4], y∈[-40,40], z∈[-3,1] 米</li>
+<li>行人/自行车：x∈[0,48], y∈[-20,20], z∈[-2.5,0.5] 米</li>
+</ul>
+</li>
+<li>
+<p><strong>图像可见性过滤</strong>：仅保留投影到图像内的点（遵循KITTI标准）</p>
+</li>
+<li>
+<p><strong>Pillar划分</strong>：</p>
+<ul>
+<li>分辨率：<code>0.16m x 0.16m</code></li>
+<li>最大pillar数 <code>P = 12000</code></li>
+<li>每个pillar最大点数 <code>N = 100</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Point Decorations（解决稀疏性问题）</strong>：</p>
+<ul>
+<li>基础：VoxelNet中的 <code>(x, y, z, reflectance)</code></li>
+<li>额外：<code>x_p</code>, <code>y_p</code>（点相对于pillar中心的x,y偏移）</li>
+<li>作用：增加0.5 mAP</li>
+</ul>
+</li>
+</ol>
+<h3 id="解决无序性和稀疏性的方法">解决无序性和稀疏性的方法</h3>
+<ul>
+<li><strong>无序性</strong>：每个pillar内用PointNet的max pooling，天然对称</li>
+<li><strong>稀疏性</strong>：Pillar表示 + 2D卷积，空pillar不计算（仅处理非空pillar）</li>
+</ul>
+<hr>
+<h2 id="特征提取">特征提取</h2>
+<h3 id="pillar内特征提取-简化pointnet">Pillar内特征提取（简化PointNet）</h3>
+<ol>
+<li>每个点初始特征 <code>(x, y, z, x_p, y_p, z_p, x_c, y_c, z_c, reflectance)</code> 等</li>
+<li>线性层 → BatchNorm → ReLU，输出 <code>(C, P, N)</code></li>
+<li>对N维度做max pooling → <code>(C, P)</code></li>
+<li>scatter到原始位置 → 伪图像 <code>(C, H, W)</code></li>
+</ol>
+<h3 id="关键设计">关键设计</h3>
+<ul>
+<li>线性层可等价为1x1卷积，高效计算</li>
+<li>相比VoxelNet的双PointNet设计更轻量</li>
+</ul>
+<hr>
+<h2 id="点云匹配关系-anchor-matching">点云匹配关系（Anchor Matching）</h2>
+<p><strong>不是直接匹配两个点云，而是anchor与ground truth的匹配</strong></p>
+<p>使用2D IoU（鸟瞰图）进行匹配，规则如下：</p>
+<ol>
+<li><strong>正匹配</strong>：IoU最高的anchor，或IoU &gt; 正阈值
+<ul>
+<li>车辆：正阈值 = 0.6</li>
+<li>行人/自行车：正阈值 = 0.5</li>
+</ul>
+</li>
+<li><strong>负匹配</strong>：IoU &lt; 负阈值
+<ul>
+<li>车辆：负阈值 = 0.45</li>
+<li>行人/自行车：负阈值 = 0.35</li>
+</ul>
+</li>
+<li><strong>忽略</strong>：其他anchor，不参与loss</li>
+</ol>
+<p>Anchor定义：</p>
+<ul>
+<li>两个朝向：0° 和 90°</li>
+<li>车辆anchor: <code>(w=1.6, l=3.9, h=1.5)</code>，z中心=-1m</li>
+<li>行人anchor: <code>(0.6, 0.8, 1.73)</code>，z=-0.6m</li>
+<li>自行车anchor: <code>(0.6, 1.76, 1.73)</code>，z=-0.6m</li>
+</ul>
+<hr>
+<h2 id="变换关系计算-回归目标">变换关系计算（回归目标）</h2>
+<p>给定anchor和ground truth，回归残差定义为：</p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mrow><mi>g</mi><mi>t</mi></mrow></msup><mo>−</mo><msup><mi>x</mi><mi>a</mi></msup></mrow><msup><mi>d</mi><mi>a</mi></msup></mfrac><mo separator="true">,</mo><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>y</mi><mo>=</mo><mfrac><mrow><msup><mi>y</mi><mrow><mi>g</mi><mi>t</mi></mrow></msup><mo>−</mo><msup><mi>y</mi><mi>a</mi></msup></mrow><msup><mi>d</mi><mi>a</mi></msup></mfrac><mo separator="true">,</mo><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>z</mi><mo>=</mo><mfrac><mrow><msup><mi>z</mi><mrow><mi>g</mi><mi>t</mi></mrow></msup><mo>−</mo><msup><mi>z</mi><mi>a</mi></msup></mrow><msup><mi>h</mi><mi>a</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">\Delta x = \frac{x^{gt} - x^a}{d^a},\ \Delta y = \frac{y^{gt} - y^a}{d^a},\ \Delta z = \frac{z^{gt} - z^a}{h^a}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span><span class="mord mathdefault">x</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.156556em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.470556em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.590392em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7935559999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span><span class="mord mathdefault mtight">t</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord mathdefault">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mspace"> </span><span class="mord">Δ</span><span class="mord mathdefault" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.1565559999999997em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4705559999999998em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.590392em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7935559999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span><span class="mord mathdefault mtight">t</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mspace"> </span><span class="mord">Δ</span><span class="mord mathdefault" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.156556em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.470556em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.590392em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault" style="margin-right:0.04398em;">z</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7935559999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span><span class="mord mathdefault mtight">t</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.04398em;">z</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>w</mi><mo>=</mo><mi>log</mi><mo>⁡</mo><mfrac><msup><mi>w</mi><mrow><mi>g</mi><mi>t</mi></mrow></msup><msup><mi>w</mi><mi>a</mi></msup></mfrac><mo separator="true">,</mo><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>l</mi><mo>=</mo><mi>log</mi><mo>⁡</mo><mfrac><msup><mi>l</mi><mrow><mi>g</mi><mi>t</mi></mrow></msup><msup><mi>l</mi><mi>a</mi></msup></mfrac><mo separator="true">,</mo><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><mi>log</mi><mo>⁡</mo><mfrac><msup><mi>h</mi><mrow><mi>g</mi><mi>t</mi></mrow></msup><msup><mi>h</mi><mi>a</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">\Delta w = \log \frac{w^{gt}}{w^a},\ \Delta l = \log \frac{l^{gt}}{l^a},\ \Delta h = \log \frac{h^{gt}}{h^a}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span><span class="mord mathdefault" style="margin-right:0.02691em;">w</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.156556em;vertical-align:-0.686em;"></span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.470556em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.590392em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7935559999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span><span class="mord mathdefault mtight">t</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mspace"> </span><span class="mord">Δ</span><span class="mord mathdefault" style="margin-right:0.01968em;">l</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.156556em;vertical-align:-0.686em;"></span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.470556em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault" style="margin-right:0.01968em;">l</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.590392em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault" style="margin-right:0.01968em;">l</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7935559999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span><span class="mord mathdefault mtight">t</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mspace"> </span><span class="mord">Δ</span><span class="mord mathdefault">h</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.156556em;vertical-align:-0.686em;"></span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.470556em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.590392em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7935559999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span><span class="mord mathdefault mtight">t</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>θ</mi><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi>θ</mi><mrow><mi>g</mi><mi>t</mi></mrow></msup><mo>−</mo><msup><mi>θ</mi><mi>a</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Delta \theta = \sin(\theta^{gt} - \theta^a)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord">Δ</span><span class="mord mathdefault" style="margin-right:0.02778em;">θ</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1.093556em;vertical-align:-0.25em;"></span><span class="mop">sin</span><span class="mopen">(</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.843556em;"><span style="top:-3.1130000000000004em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">g</span><span class="mord mathdefault mtight">t</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7143919999999999em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
+<p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mi>a</mi></msup><mo>=</mo><msqrt><mrow><mo stretchy="false">(</mo><msup><mi>w</mi><mi>a</mi></msup><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><msup><mi>l</mi><mi>a</mi></msup><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">d^a = \sqrt{(w^a)^2 + (l^a)^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord"><span class="mord mathdefault">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.664392em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.30499999999999994em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mopen">(</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.590392em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.740108em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.01968em;">l</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.590392em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.740108em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.8950000000000005em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg width='400em' height='1.28em' viewBox='0 0 400000 1296' preserveAspectRatio='xMinYMin slice'><path d='M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z'/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.30499999999999994em;"><span></span></span></span></span></span></span></span></span>（anchor对角线长度）</p>
+<p>网络直接回归这些 $$ \Delta $$ 值，再反算得到最终3D框。</p>
+<hr>
+<h2 id="完整前向流程：输入点云到输出3d框">完整前向流程：输入点云到输出3D框</h2>
+<ol>
+<li><strong>输入</strong>：原始LiDAR点云 <code>(N, 4+)</code> ← 坐标 + 反射率等</li>
+<li><strong>预处理</strong>：范围过滤 → 投影到图像可见性过滤</li>
+<li><strong>Pillar构建</strong>：划分 <code>0.16m</code> 网格 → 每个点分配到一个pillar</li>
+<li><strong>Point Decorations</strong>：计算 <code>x_p, y_p</code> 等增强特征</li>
+<li><strong>Pillar Feature Net</strong>：
+<ul>
+<li>每个点独立线性变换 → BN → ReLU</li>
+<li>每个pillar内max pooling → pillar特征</li>
+<li>Scatter到伪图像 <code>(64, H, W)</code></li>
+</ul>
+</li>
+<li><strong>Backbone (2D CNN)</strong>：
+<ul>
+<li>Top-down下采样（3个Block）</li>
+<li>Upsampling + 拼接</li>
+<li>输出多尺度特征</li>
+</ul>
+</li>
+<li><strong>Detection Head (SSD)</strong>：
+<ul>
+<li>在每个anchor位置预测：<code>(Δx, Δy, Δz, Δw, Δl, Δh, Δθ)</code> + 类别分数 + 方向分类</li>
+<li>解码得到3D框 <code>(x, y, z, w, l, h, θ)</code></li>
+</ul>
+</li>
+<li><strong>NMS</strong>：轴对齐NMS（IoU阈值0.5），比旋转NMS更快，性能相近</li>
+<li><strong>输出</strong>：3D导向边界框</li>
+</ol>
+<hr>
+<h2 id="loss函数">Loss函数</h2>
+<h3 id="三类loss">三类Loss</h3>
+<p><strong>1. 定位损失</strong>（Smooth L1）：</p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi>l</mi><mi>o</mi><mi>c</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>b</mi><mo>∈</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo separator="true">,</mo><mi>w</mi><mo separator="true">,</mo><mi>l</mi><mo separator="true">,</mo><mi>h</mi><mo separator="true">,</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow></munder><mtext>SmoothL1</mtext><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{L}_{loc} = \sum_{b \in (x,y,z,w,l,h,\theta)} \text{SmoothL1}(\Delta b)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord"><span class="mord mathcal">L</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight" style="margin-right:0.01968em;">l</span><span class="mord mathdefault mtight">o</span><span class="mord mathdefault mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.5660100000000003em;vertical-align:-1.516005em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.050005em;"><span style="top:-1.808995em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">b</span><span class="mrel mtight">∈</span><span class="mopen mtight">(</span><span class="mord mathdefault mtight">x</span><span class="mpunct mtight">,</span><span class="mord mathdefault mtight" style="margin-right:0.03588em;">y</span><span class="mpunct mtight">,</span><span class="mord mathdefault mtight" style="margin-right:0.04398em;">z</span><span class="mpunct mtight">,</span><span class="mord mathdefault mtight" style="margin-right:0.02691em;">w</span><span class="mpunct mtight">,</span><span class="mord mathdefault mtight" style="margin-right:0.01968em;">l</span><span class="mpunct mtight">,</span><span class="mord mathdefault mtight">h</span><span class="mpunct mtight">,</span><span class="mord mathdefault mtight" style="margin-right:0.02778em;">θ</span><span class="mclose mtight">)</span></span></span></span><span style="top:-3.0500049999999996em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.516005em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord text"><span class="mord">SmoothL1</span></span><span class="mopen">(</span><span class="mord">Δ</span><span class="mord mathdefault">b</span><span class="mclose">)</span></span></span></span></span></p>
+<p>其中 SmoothL1 为标准实现。</p>
+<p><strong>2. 方向分类损失</strong>（Softmax）：</p>
+<p>由于角度回归无法区分翻转框（θ 和 θ+π），额外加方向分类损失 $$ \mathcal{L}_{dir} $$</p>
+<p><strong>3. 分类损失</strong>（Focal Loss）：</p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi>c</mi><mi>l</mi><mi>s</mi></mrow></msub><mo>=</mo><mo>−</mo><msub><mi>α</mi><mi>a</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>p</mi><mi>a</mi></msup><msup><mo stretchy="false">)</mo><mi>γ</mi></msup><mi>log</mi><mo>⁡</mo><msup><mi>p</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">\mathcal{L}_{cls} = -\alpha_a (1 - p^a)^\gamma \log p^a
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord"><span class="mord mathcal">L</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">c</span><span class="mord mathdefault mtight" style="margin-right:0.01968em;">l</span><span class="mord mathdefault mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathdefault">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7143919999999999em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.714392em;"><span style="top:-3.1130000000000004em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.05556em;">γ</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7143919999999999em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">a</span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>其中 $$\alpha = 0.25$$，$$\gamma = 2$$</p>
+<h3 id="总loss">总Loss</h3>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mfrac><mn>1</mn><msub><mi>N</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow></msub></mfrac><mrow><mo fence="true">(</mo><msub><mi>β</mi><mrow><mi>l</mi><mi>o</mi><mi>c</mi></mrow></msub><msub><mi mathvariant="script">L</mi><mrow><mi>l</mi><mi>o</mi><mi>c</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mrow><mi>c</mi><mi>l</mi><mi>s</mi></mrow></msub><msub><mi mathvariant="script">L</mi><mrow><mi>c</mi><mi>l</mi><mi>s</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mrow><mi>d</mi><mi>i</mi><mi>r</mi></mrow></msub><msub><mi mathvariant="script">L</mi><mrow><mi>d</mi><mi>i</mi><mi>r</mi></mrow></msub><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{L} = \frac{1}{N_{pos}} \left( \beta_{loc} \mathcal{L}_{loc} + \beta_{cls} \mathcal{L}_{cls} + \beta_{dir} \mathcal{L}_{dir} \right)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord"><span class="mord mathcal">L</span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.293548em;vertical-align:-0.972108em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.32144em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathdefault" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.15139200000000003em;"><span style="top:-2.5500000000000003em;margin-left:-0.10903em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">p</span><span class="mord mathdefault mtight">o</span><span class="mord mathdefault mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.972108em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.05278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight" style="margin-right:0.01968em;">l</span><span class="mord mathdefault mtight">o</span><span class="mord mathdefault mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord"><span class="mord mathcal">L</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight" style="margin-right:0.01968em;">l</span><span class="mord mathdefault mtight">o</span><span class="mord mathdefault mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.05278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">c</span><span class="mord mathdefault mtight" style="margin-right:0.01968em;">l</span><span class="mord mathdefault mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord"><span class="mord mathcal">L</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">c</span><span class="mord mathdefault mtight" style="margin-right:0.01968em;">l</span><span class="mord mathdefault mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.05278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">d</span><span class="mord mathdefault mtight">i</span><span class="mord mathdefault mtight" style="margin-right:0.02778em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord"><span class="mord mathcal">L</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">d</span><span class="mord mathdefault mtight">i</span><span class="mord mathdefault mtight" style="margin-right:0.02778em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span></span></span></span></span></p>
+<p>超参数：</p>
+<ul>
+<li>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mrow><mi>l</mi><mi>o</mi><mi>c</mi></mrow></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\beta_{loc} = 2
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.05278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight" style="margin-right:0.01968em;">l</span><span class="mord mathdefault mtight">o</span><span class="mord mathdefault mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">2</span></span></span></span></span></p>
+</li>
+<li>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mrow><mi>c</mi><mi>l</mi><mi>s</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\beta_{cls} = 1
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.05278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">c</span><span class="mord mathdefault mtight" style="margin-right:0.01968em;">l</span><span class="mord mathdefault mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1</span></span></span></span></span></p>
+</li>
+<li>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mrow><mi>d</mi><mi>i</mi><mi>r</mi></mrow></msub><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">\beta_{dir} = 0.2
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.05278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">d</span><span class="mord mathdefault mtight">i</span><span class="mord mathdefault mtight" style="margin-right:0.02778em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">0</span><span class="mord">.</span><span class="mord">2</span></span></span></span></span></p>
+</li>
+<li>
+<p class='katex-block katex-error' title='ParseError: KaTeX parse error: Can&#039;t use function &#039;$&#039; in math mode at position 8: N_{pos}$̲$ = 正anchor数量
+
+'>N_{pos}$$ = 正anchor数量
+
+</p>
+</li>
+<li>Adam，初始学习率 $$2 \times 10^{-4}$$</li>
+<li>每15个epoch decay 0.8倍</li>
+<li>训练160 epoch</li>
+<li>验证集batch size=2，测试提交batch size=4</li>
+</ul>
+<hr>
+<h2 id="测试数据集与结果">测试数据集与结果</h2>
+<h3 id="数据集-2">数据集</h3>
+<p><strong>KITTI目标检测基准</strong>[5]</p>
+<ul>
+<li>7481训练 + 7518测试（官方划分）</li>
+<li>实验验证：3712训练 / 3769验证 (Chen split [1])</li>
+<li>最终提交：6733训练 / 784验证</li>
+</ul>
+<p><strong>评价指标</strong>：</p>
+<ul>
+<li>3D mAP (40个recall点)</li>
+<li>BEV mAP</li>
+<li>AOS (Average Orientation Similarity)</li>
+</ul>
+<h3 id="主要结果">主要结果</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">方法</th>
+<th style="text-align:left">模态</th>
+<th style="text-align:left">速度</th>
+<th style="text-align:left">Car 3D (Easy/Mod/Hard)</th>
+<th style="text-align:left">Pedestrian 3D</th>
+<th style="text-align:left">Cyclist 3D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">VoxelNet</td>
+<td style="text-align:left">LiDAR</td>
+<td style="text-align:left">4.4Hz</td>
+<td style="text-align:left">77.47 / 65.11 / 57.73</td>
+<td style="text-align:left">39.48 / 33.69 / 31.51</td>
+<td style="text-align:left">61.22 / 48.36 / 44.37</td>
+</tr>
+<tr>
+<td style="text-align:left">SECOND</td>
+<td style="text-align:left">LiDAR</td>
+<td style="text-align:left">20Hz</td>
+<td style="text-align:left">83.13 / 73.66 / 66.20</td>
+<td style="text-align:left">51.07 / 42.56 / 38.28</td>
+<td style="text-align:left">70.51 / 53.85 / 50.77</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>PointPillars</strong></td>
+<td style="text-align:left">LiDAR</td>
+<td style="text-align:left"><strong>62Hz</strong></td>
+<td style="text-align:left"><strong>88.35 / 86.10 / 79.98</strong></td>
+<td style="text-align:left"><strong>59.27 / 51.65 / 47.56</strong></td>
+<td style="text-align:left"><strong>79.02 / 62.82 / 59.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p>PointPillars在速度和精度上均领先，且超越部分融合方法。</p>
+<hr>
+<h2 id="消融实验">消融实验</h2>
+<h3 id="1-空间分辨率-pillar-grid-size">1. 空间分辨率 (Pillar grid size)</h3>
+<p>测试分辨率：<code>&#123;0.12², 0.16², 0.20², 0.24², 0.28²&#125; m²</code></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">分辨率</th>
+<th style="text-align:left">速度</th>
+<th style="text-align:left">mAP变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">0.12²</td>
+<td style="text-align:left">最慢</td>
+<td style="text-align:left">最高</td>
+</tr>
+<tr>
+<td style="text-align:left">0.16²</td>
+<td style="text-align:left">62Hz</td>
+<td style="text-align:left">基准</td>
+</tr>
+<tr>
+<td style="text-align:left">0.28²</td>
+<td style="text-align:left"><strong>105Hz</strong></td>
+<td style="text-align:left">略降（主要影响行人和自行车）</td>
+</tr>
+</tbody>
+</table>
+<p>结论：大pillar更快，车辆检测稳定，行人/自行车性能下降。</p>
+<h3 id="2-per-box数据增强">2. Per Box数据增强</h3>
+<p>对比VoxelNet/SECOND的密集box augmentation：</p>
+<ul>
+<li>发现<strong>最小化box增强效果更好</strong></li>
+<li>行人检测在过多增强下显著下降</li>
+<li>假设：GT采样（database sampling）已足够，无需额外box增强</li>
+</ul>
+<h3 id="3-point-decorations">3. Point Decorations</h3>
+<p>额外添加 <code>x_p</code>, <code>y_p</code>（点相对于pillar中心的偏移）：</p>
+<ul>
+<li>增加 <strong>+0.5 mAP</strong></li>
+<li>提供更稳定的实验结果</li>
+</ul>
+<h3 id="4-编码器对比-核心消融">4. 编码器对比（核心消融）</h3>
+<p>相同架构下替换编码器：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">编码器</th>
+<th style="text-align:left">类型</th>
+<th style="text-align:left">0.16²</th>
+<th style="text-align:left">0.20²</th>
+<th style="text-align:left">0.24²</th>
+<th style="text-align:left">0.28²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">MV3D</td>
+<td style="text-align:left">固定</td>
+<td style="text-align:left">72.8</td>
+<td style="text-align:left">71.0</td>
+<td style="text-align:left">70.8</td>
+<td style="text-align:left">67.6</td>
+</tr>
+<tr>
+<td style="text-align:left">Complex YOLO</td>
+<td style="text-align:left">固定</td>
+<td style="text-align:left">72.0</td>
+<td style="text-align:left">72.0</td>
+<td style="text-align:left">70.6</td>
+<td style="text-align:left">66.9</td>
+</tr>
+<tr>
+<td style="text-align:left">PIXOR</td>
+<td style="text-align:left">固定</td>
+<td style="text-align:left">72.9</td>
+<td style="text-align:left">71.3</td>
+<td style="text-align:left">69.9</td>
+<td style="text-align:left">65.6</td>
+</tr>
+<tr>
+<td style="text-align:left">VoxelNet</td>
+<td style="text-align:left">学习</td>
+<td style="text-align:left">74.4</td>
+<td style="text-align:left">74.0</td>
+<td style="text-align:left">72.9</td>
+<td style="text-align:left">71.9</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>PointPillars</strong></td>
+<td style="text-align:left">学习</td>
+<td style="text-align:left"><strong>73.7</strong></td>
+<td style="text-align:left"><strong>72.6</strong></td>
+<td style="text-align:left"><strong>72.9</strong></td>
+<td style="text-align:left"><strong>72.0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>结论：</p>
+<ul>
+<li>学习型编码器显著优于固定编码器</li>
+<li>大分辨率时差距更明显（固定编码器表达能力不足）</li>
+<li>PointPillars vs VoxelNet：精度相近但速度差~2个数量级</li>
+</ul>
+<h3 id="5-运行时分解">5. 运行时分解</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">步骤</th>
+<th style="text-align:left">时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">点云加载+过滤</td>
+<td style="text-align:left">1.4ms</td>
+</tr>
+<tr>
+<td style="text-align:left">Pillar组织+decorations</td>
+<td style="text-align:left">2.7ms</td>
+</tr>
+<tr>
+<td style="text-align:left">上传GPU</td>
+<td style="text-align:left">2.9ms</td>
+</tr>
+<tr>
+<td style="text-align:left">Pillar编码</td>
+<td style="text-align:left"><strong>1.3ms</strong> (VoxelNet: 190ms, SECOND: 48ms)</td>
+</tr>
+<tr>
+<td style="text-align:left">Scatter</td>
+<td style="text-align:left">0.1ms</td>
+</tr>
+<tr>
+<td style="text-align:left">Backbone + Detection</td>
+<td style="text-align:left">7.7ms</td>
+</tr>
+<tr>
+<td style="text-align:left">NMS (CPU)</td>
+<td style="text-align:left">0.1ms</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>总计</strong></td>
+<td style="text-align:left"><strong>16.2ms (62Hz)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>TensorRT优化后提升45.5%，从42.4Hz → 62Hz。</p>
+<hr>
+<h2 id="其他创新点">其他创新点</h2>
+<h3 id="1-单网络同时处理多类">1. 单网络同时处理多类</h3>
+<ul>
+<li>一个网络用于车辆</li>
+<li>一个网络用于行人和自行车（共享anchor设置相似）</li>
+</ul>
+<h3 id="2-轴对齐nms">2. 轴对齐NMS</h3>
+<ul>
+<li>代替旋转NMS</li>
+<li>IoU阈值0.5</li>
+<li>速度更快，性能相近</li>
+</ul>
+<h3 id="3-无需预训练">3. 无需预训练</h3>
+<ul>
+<li>所有权重随机初始化（He均匀分布 [8]）</li>
+<li>端到端从头训练</li>
+</ul>
+<h3 id="4-代码开源">4. 代码开源</h3>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/nutonomy/second.pytorch">https://github.com/nutonomy/second.pytorch</a></li>
+<li>基于PyTorch + TensorRT优化</li>
+</ul>
+<h3 id="5-无需手工调参适应不同点云配置">5. 无需手工调参适应不同点云配置</h3>
+<ul>
+<li>可轻松扩展至多LiDAR扫描或雷达点云</li>
+<li>不依赖垂直方向分箱，自动学习特征</li>
+</ul>
+<div class="post-end"><span>— 本篇完 —</span><p>个人学习与研究记录。引用论文请以原文为准，欢迎交流与指正。</p></div><nav class="post-navigation" aria-label="前后文章"><a href="/2026/05/15/RAP%20%E8%AE%BA%E6%96%87%E5%AF%B9%E6%AF%94%E7%9A%84%E7%82%B9%E4%BA%91%E9%85%8D%E5%87%86%E6%96%B9%E6%B3%95%E6%95%B4%E7%90%86/"><span>← 较新的笔记</span><strong>RAP 论文对比的点云配准方法整理</strong></a><a href="/2026/05/14/KITTI%20%E6%95%B0%E6%8D%AE%E9%9B%86%EF%BC%9ARAP%20vs%20Ours%20%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94/"><span>较早的笔记 →</span><strong>KITTI 数据集：RAP vs Ours 模型对比</strong></a></nav></article><aside class="post-aside"><div class="toc-box"><p class="eyebrow">ON THIS PAGE</p><details open><summary>文章目录</summary><nav aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#PointPillars-Fast-Encoders-for-Object-Detection-from-Point-Clouds"><span class="toc-text">PointPillars: Fast Encoders for Object Detection from Point Clouds</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9F%BA%E6%9C%AC%E4%BF%A1%E6%81%AF"><span class="toc-text">基本信息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%B3%95%E6%A6%82%E8%A7%88"><span class="toc-text">方法概览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%91%98%E8%A6%81%E7%B2%BE%E7%AE%80"><span class="toc-text">摘要精简</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E8%A8%80%EF%BC%9A%E5%87%BA%E5%8F%91%E7%82%B9%E4%B8%8E%E5%8A%A8%E6%9C%BA"><span class="toc-text">引言：出发点与动机</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%9B%E6%96%B0%E7%82%B9"><span class="toc-text">创新点</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BB%E8%A6%81%E5%88%9B%E6%96%B0"><span class="toc-text">主要创新</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E7%9B%B8%E5%85%B3%E5%B7%A5%E4%BD%9C%E5%AF%B9%E6%AF%94%E5%8F%8A%E6%8C%87%E5%87%BA%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text">3.2 相关工作对比及指出的问题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BD%91%E7%BB%9C%E6%9E%B6%E6%9E%84"><span class="toc-text">网络架构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E4%B8%8E%E7%82%B9%E4%BA%91%E7%A8%80%E7%96%8F%E6%80%A7%E5%A4%84%E7%90%86"><span class="toc-text">数据预处理与点云稀疏性处理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="toc-text">数据集</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%A2%84%E5%A4%84%E7%90%86%E6%AD%A5%E9%AA%A4"><span class="toc-text">预处理步骤</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3%E6%97%A0%E5%BA%8F%E6%80%A7%E5%92%8C%E7%A8%80%E7%96%8F%E6%80%A7%E7%9A%84%E6%96%B9%E6%B3%95"><span class="toc-text">解决无序性和稀疏性的方法</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%89%B9%E5%BE%81%E6%8F%90%E5%8F%96"><span class="toc-text">特征提取</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#pillar%E5%86%85%E7%89%B9%E5%BE%81%E6%8F%90%E5%8F%96-%E7%AE%80%E5%8C%96pointnet"><span class="toc-text">Pillar内特征提取（简化PointNet）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%B3%E9%94%AE%E8%AE%BE%E8%AE%A1"><span class="toc-text">关键设计</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%82%B9%E4%BA%91%E5%8C%B9%E9%85%8D%E5%85%B3%E7%B3%BB-anchor-matching"><span class="toc-text">点云匹配关系（Anchor Matching）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%98%E6%8D%A2%E5%85%B3%E7%B3%BB%E8%AE%A1%E7%AE%97-%E5%9B%9E%E5%BD%92%E7%9B%AE%E6%A0%87"><span class="toc-text">变换关系计算（回归目标）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%8C%E6%95%B4%E5%89%8D%E5%90%91%E6%B5%81%E7%A8%8B%EF%BC%9A%E8%BE%93%E5%85%A5%E7%82%B9%E4%BA%91%E5%88%B0%E8%BE%93%E5%87%BA3d%E6%A1%86"><span class="toc-text">完整前向流程：输入点云到输出3D框</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#loss%E5%87%BD%E6%95%B0"><span class="toc-text">Loss函数</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%89%E7%B1%BBloss"><span class="toc-text">三类Loss</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%BBloss"><span class="toc-text">总Loss</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE%E9%9B%86%E4%B8%8E%E7%BB%93%E6%9E%9C"><span class="toc-text">测试数据集与结果</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86-2"><span class="toc-text">数据集</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BB%E8%A6%81%E7%BB%93%E6%9E%9C"><span class="toc-text">主要结果</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B6%88%E8%9E%8D%E5%AE%9E%E9%AA%8C"><span class="toc-text">消融实验</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%A9%BA%E9%97%B4%E5%88%86%E8%BE%A8%E7%8E%87-pillar-grid-size"><span class="toc-text">1. 空间分辨率 (Pillar grid size)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-per-box%E6%95%B0%E6%8D%AE%E5%A2%9E%E5%BC%BA"><span class="toc-text">2. Per Box数据增强</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-point-decorations"><span class="toc-text">3. Point Decorations</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E7%BC%96%E7%A0%81%E5%99%A8%E5%AF%B9%E6%AF%94-%E6%A0%B8%E5%BF%83%E6%B6%88%E8%9E%8D"><span class="toc-text">4. 编码器对比（核心消融）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E8%BF%90%E8%A1%8C%E6%97%B6%E5%88%86%E8%A7%A3"><span class="toc-text">5. 运行时分解</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B6%E4%BB%96%E5%88%9B%E6%96%B0%E7%82%B9"><span class="toc-text">其他创新点</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%8D%95%E7%BD%91%E7%BB%9C%E5%90%8C%E6%97%B6%E5%A4%84%E7%90%86%E5%A4%9A%E7%B1%BB"><span class="toc-text">1. 单网络同时处理多类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%BD%B4%E5%AF%B9%E9%BD%90nms"><span class="toc-text">2. 轴对齐NMS</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%97%A0%E9%9C%80%E9%A2%84%E8%AE%AD%E7%BB%83"><span class="toc-text">3. 无需预训练</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E4%BB%A3%E7%A0%81%E5%BC%80%E6%BA%90"><span class="toc-text">4. 代码开源</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E6%97%A0%E9%9C%80%E6%89%8B%E5%B7%A5%E8%B0%83%E5%8F%82%E9%80%82%E5%BA%94%E4%B8%8D%E5%90%8C%E7%82%B9%E4%BA%91%E9%85%8D%E7%BD%AE"><span class="toc-text">5. 无需手工调参适应不同点云配置</span></a></li></ol></li></ol></li></ol></nav></details><a class="toc-back" href="/notes/">← 返回笔记库</a></div></aside></div></div>
+<dialog id="image-viewer" class="image-viewer" aria-label="查看大图"><button class="icon-button" data-close-image aria-label="关闭大图">×</button><div class="image-viewer-stage"></div><p></p></dialog>
+</main>
+<footer class="site-footer"><div class="footer-inner"><div><a class="footer-name" href="/">侯博森 <span>/ Bosen Hou</span></a><p>理解几何，记录探索。</p></div><div class="footer-links"><a href="/archives/">时间归档</a><a href="/tags/">全部标签</a><a href="/atom.xml">RSS</a><a href="/about/#contact">联系我</a></div><p class="footer-credit">© 2026 Bosen Hou<br>Built with Hexo · Academic</p></div></footer>
+
+<dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
+  <div class="search-dialog-head"><h2 id="search-title">搜索研究笔记</h2><button class="icon-button" data-close-search aria-label="关闭搜索">×</button></div>
+  <label class="sr-only" for="global-query">标题、关键词或正文</label>
+  <input type="search" id="global-query" placeholder="搜索标题、关键词或正文…" autocomplete="off">
+  <p class="search-hint" id="search-status" role="status">输入关键词，探索笔记中的内容。</p>
+  <div id="search-results"></div>
+</dialog>
+<button class="back-top" aria-label="回到顶部" title="回到顶部">↑</button>
+</body></html>

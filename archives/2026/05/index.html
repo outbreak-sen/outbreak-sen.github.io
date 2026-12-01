@@ -1,219 +1,84 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>五月 2026 | This is a 部落格 of outbreak_sen</title><meta name="author" content="outbreak_sen"><meta name="copyright" content="outbreak_sen"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="an interesting man">
-<meta property="og:type" content="website">
-<meta property="og:title" content="五月 2026">
-<meta property="og:url" content="http://outbreak-sen.github.io/archives/2026/05/index.html">
-<meta property="og:site_name" content="This is a 部落格 of outbreak_sen">
-<meta property="og:description" content="an interesting man">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://outbreak-sen.github.io/img/head.png">
-<meta property="article:author" content="outbreak_sen">
-<meta property="article:tag" content="static scale model, deep learning, vlog, radio control model, music">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://outbreak-sen.github.io/img/head.png"><link rel="shortcut icon" href="/img/h_beautygirl.png"><link rel="canonical" href="http://outbreak-sen.github.io/archives/2026/05/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        if (!ttl) return
-        const expiry = Date.now() + ttl * 86400000
-        localStorage.setItem(key, JSON.stringify({ value, expiry }))
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return undefined
-        const { value, expiry } = JSON.parse(itemStr)
-        if (Date.now() > expiry) {
-          localStorage.removeItem(key)
-          return undefined
-        }
-        return value
-      }
-    }
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>时间归档 | 侯博森 · Bosen Hou</title>
+<meta name="description" content="侯博森，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
+<meta name="author" content="侯博森"><meta name="theme-color" content="#f8f9fc">
+<meta property="og:type" content="website"><meta property="og:title" content="侯博森 · Bosen Hou">
+<meta property="og:description" content="侯博森，西北工业大学信息与通信工程硕士研究生。研究多视图立体匹配、三维重建与视觉里程计，记录论文阅读、实验和学习笔记。">
+<meta property="og:image" content="https://outbreak-sen.github.io/assets/portrait.jpg">
+<link rel="canonical" href="https://outbreak-sen.github.io/archives/2026/05/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="alternate" type="application/atom+xml" title="侯博森 · Bosen Hou" href="/atom.xml">
+<link rel="stylesheet" href="/css/academic.css">
 
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
-        script.onload = script.onreadystatechange = () => {
-          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
-        }
-        script.onerror = reject
-        document.head.appendChild(script)
-      }),
-      getCSS: (url, id) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onload = link.onreadystatechange = () => {
-          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
-        }
-        link.onerror = reject
-        document.head.appendChild(link)
-      }),
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
 
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
+<script defer src="/js/academic.js"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="/" aria-label="侯博森 首页"><span class="brand-mark">bh<span>.</span></span><span class="brand-name">Bosen Hou<span>RESEARCH & NOTES</span></span></a>
+<button class="menu-toggle icon-button" aria-controls="main-nav" aria-expanded="false" aria-label="展开导航">☰</button>
+<nav id="main-nav" class="main-nav" aria-label="主导航">
 
-      const theme = saveToLocal.get('theme')
-    
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
-        
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
-    
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-  
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: undefined,
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":true},
-  copy: {
-    success: '复制成功',
-    error: '复制失败',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: undefined,
-  lightbox: 'null',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
-    buttonText: '加载更多'
-  },
-  isPhotoFigcaption: false,
-  islazyload: true,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: '五月 2026',
-  isPost: false,
-  isHome: false,
-  isHighlightShrink: false,
-  isToc: false,
-  isShuoshuo: false
-}</script><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="This is a 部落格 of outbreak_sen" type="application/atom+xml">
-<link href="https://cdn.bootcss.com/KaTeX/0.11.1/katex.min.css" rel="stylesheet" /></head><body><div id="web_bg" style="background-image: url(/img/v_beautygirl0.jpeg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/./img/head.png" onerror="onerror=null;src='./img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">217</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">71</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">15</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa fa-graduation-cap"></i><span> 博文</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 生活</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/shuoshuo/"><i class="fa-fw fa fa-camera-retro"></i><span> 树洞</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 作品与鉴赏</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于笔者</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(/img/h_beautygirl.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/h_beautygirl.png" alt="Logo"><span class="site-name">This is a 部落格 of outbreak_sen</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa fa-graduation-cap"></i><span> 博文</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 生活</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/shuoshuo/"><i class="fa-fw fa fa-camera-retro"></i><span> 树洞</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 作品与鉴赏</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于笔者</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">五月 2026</h1></div></header><main class="layout" id="content-inner"><div id="archive"><div class="article-sort-title">全部文章 - 3</div><div class="article-sort"><div class="article-sort-item year">2026</div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-05-21T11:26:06.051Z" title="发表于 2026-05-21 19:26:06">2026-05-21</time></div><a class="article-sort-item-title" href="/2026/05/21/rangeimageloss/" title="无标题">无标题</a></div></div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-05-15T02:40:24.544Z" title="发表于 2026-05-15 10:40:24">2026-05-15</time></div><a class="article-sort-item-title" href="/2026/05/15/RAP%20%E8%AE%BA%E6%96%87%E5%AF%B9%E6%AF%94%E7%9A%84%E7%82%B9%E4%BA%91%E9%85%8D%E5%87%86%E6%96%B9%E6%B3%95%E6%95%B4%E7%90%86/" title="无标题">无标题</a></div></div><div class="article-sort-item no-article-cover"><div class="article-sort-item-info"><div class="article-sort-item-time"><i class="far fa-calendar-alt"></i><time class="post-meta-date-created" datetime="2026-05-14T01:26:40.835Z" title="发表于 2026-05-14 09:26:40">2026-05-14</time></div><a class="article-sort-item-title" href="/2026/05/14/KITTI%20%E6%95%B0%E6%8D%AE%E9%9B%86%EF%BC%9ARAP%20vs%20Ours%20%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94/" title="无标题">无标题</a></div></div></div><nav id="pagination"><div class="pagination"><span class="page-number current">1</span></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/./img/head.png" onerror="this.onerror=null;this.src='/./img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">outbreak_sen</div><div class="author-info-description">an interesting man</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">217</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">71</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">15</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/outbreak-sen" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="https://blog.csdn.net/outbreakrmb" target="_blank" title="CSDN"><i class="fa fa-book-open"></i></a><a class="social-icon" href="/1023786231" target="_blank" title="QQ"><i class="fab fa-qq"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/05/21/rangeimageloss/" title="无标题">无标题</a><time datetime="2026-05-21T11:26:06.051Z" title="发表于 2026-05-21 19:26:06">2026-05-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/05/15/RAP%20%E8%AE%BA%E6%96%87%E5%AF%B9%E6%AF%94%E7%9A%84%E7%82%B9%E4%BA%91%E9%85%8D%E5%87%86%E6%96%B9%E6%B3%95%E6%95%B4%E7%90%86/" title="无标题">无标题</a><time datetime="2026-05-15T02:40:24.544Z" title="发表于 2026-05-15 10:40:24">2026-05-15</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/05/14/KITTI%20%E6%95%B0%E6%8D%AE%E9%9B%86%EF%BC%9ARAP%20vs%20Ours%20%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94/" title="无标题">无标题</a><time datetime="2026-05-14T01:26:40.835Z" title="发表于 2026-05-14 09:26:40">2026-05-14</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/25/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_PIN-SLAM/" title="无标题">无标题</a><time datetime="2026-04-25T06:03:50.927Z" title="发表于 2026-04-25 14:03:50">2026-04-25</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/04/20/RPF%20%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84%E5%88%86%E6%9E%90%E6%96%87%E6%A1%A3/" title="无标题">无标题</a><time datetime="2026-04-20T12:43:21.915Z" title="发表于 2026-04-20 20:43:21">2026-04-20</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
-            <i class="fas fa-folder-open"></i>
-            <span>分类</span>
-            <a class="card-more-btn" href="/categories/" title="查看更多">
-      <i class="fas fa-angle-right"></i></a>
-          </div>
-          <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/swift/"><span class="card-category-list-name">swift</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%BC%A0%E7%BB%9F%E5%9B%BE%E5%BD%A2%E5%AD%A6/"><span class="card-category-list-name">传统图形学</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"><span class="card-category-list-name">学习笔记</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%AE%9E%E8%B7%B5%E7%AC%94%E8%AE%B0/"><span class="card-category-list-name">实践笔记</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F/"><span class="card-category-list-name">嵌入式</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%B7%A5%E5%85%B7%E7%AC%94%E8%AE%B0/"><span class="card-category-list-name">工具笔记</span><span class="card-category-list-count">10</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><span class="card-category-list-name">深度学习</span><span class="card-category-list-count">11</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E7%82%B9%E4%BA%91%E9%85%8D%E5%87%86/"><span class="card-category-list-name">点云配准</span><span class="card-category-list-count">6</span></a></li>
-          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/mindNLP/" style="font-size: 1.21em; color: #999ea4">mindNLP</a> <a href="/tags/Computer-Vision/" style="font-size: 1.1em; color: #999">Computer Vision</a> <a href="/tags/Track/" style="font-size: 1.16em; color: #999b9e">Track</a> <a href="/tags/%E5%8C%B9%E9%85%8D/" style="font-size: 1.1em; color: #999">匹配</a> <a href="/tags/stereo/" style="font-size: 1.1em; color: #999">stereo</a> <a href="/tags/Hexo/" style="font-size: 1.1em; color: #999">Hexo</a> <a href="/tags/%E5%AE%9E%E4%B9%A0/" style="font-size: 1.1em; color: #999">实习</a> <a href="/tags/%E5%A4%9A%E6%A8%A1%E6%80%81/" style="font-size: 1.16em; color: #999b9e">多模态</a> <a href="/tags/Debug/" style="font-size: 1.1em; color: #999">Debug</a> <a href="/tags/%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84/" style="font-size: 1.1em; color: #999">证券投资</a> <a href="/tags/%E5%A4%A7%E6%81%92/" style="font-size: 1.1em; color: #999">大恒</a> <a href="/tags/%E9%AB%98%E6%96%AF/" style="font-size: 1.16em; color: #999b9e">高斯</a> <a href="/tags/%E7%A1%AC%E8%A7%A6%E5%8F%91/" style="font-size: 1.1em; color: #999">硬触发</a> <a href="/tags/siwft/" style="font-size: 1.1em; color: #999">siwft</a> <a href="/tags/%E7%AE%97%E5%AD%90/" style="font-size: 1.1em; color: #999">算子</a> <a href="/tags/tmux/" style="font-size: 1.1em; color: #999">tmux</a> <a href="/tags/Mesh%E7%94%9F%E6%88%90/" style="font-size: 1.1em; color: #999">Mesh生成</a> <a href="/tags/Stereo/" style="font-size: 1.16em; color: #999b9e">Stereo</a> <a href="/tags/WSL/" style="font-size: 1.1em; color: #999">WSL</a> <a href="/tags/python/" style="font-size: 1.1em; color: #999">python</a> <a href="/tags/leetcode/" style="font-size: 1.33em; color: #99a2af">leetcode</a> <a href="/tags/Muilt-View-Stereo/" style="font-size: 1.5em; color: #99a9bf">Muilt View Stereo</a> <a href="/tags/MuiltViewStereo/" style="font-size: 1.21em; color: #999ea4">MuiltViewStereo</a> <a href="/tags/Mesh%E9%87%8D%E5%BB%BA/" style="font-size: 1.44em; color: #99a7ba">Mesh重建</a> <a href="/tags/Muilt-view-stereo/" style="font-size: 1.1em; color: #999">Muilt view stereo</a> <a href="/tags/VAE/" style="font-size: 1.16em; color: #999b9e">VAE</a> <a href="/tags/Mindspore/" style="font-size: 1.1em; color: #999">Mindspore</a> <a href="/tags/4D%E9%87%8D%E5%BB%BA/" style="font-size: 1.16em; color: #999b9e">4D重建</a> <a href="/tags/Qt/" style="font-size: 1.1em; color: #999">Qt</a> <a href="/tags/QT/" style="font-size: 1.21em; color: #999ea4">QT</a> <a href="/tags/Blender/" style="font-size: 1.16em; color: #999b9e">Blender</a> <a href="/tags/mesh/" style="font-size: 1.1em; color: #999">mesh</a> <a href="/tags/Mesh/" style="font-size: 1.39em; color: #99a4b4">Mesh</a> <a href="/tags/%E6%9C%8D%E5%8A%A1%E5%99%A8/" style="font-size: 1.1em; color: #999">服务器</a> <a href="/tags/%E7%82%B9%E4%BA%91%E9%85%8D%E5%87%86/" style="font-size: 1.27em; color: #99a0a9">点云配准</a> <a href="/tags/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/" style="font-size: 1.1em; color: #999">视频理解</a> <a href="/tags/nodejs/" style="font-size: 1.1em; color: #999">nodejs</a> <a href="/tags/%E8%BF%99%E4%B9%9F%E6%98%AF%E4%B8%80%E4%B8%AA%E6%B5%8B%E8%AF%95/" style="font-size: 1.1em; color: #999">这也是一个测试</a> <a href="/tags/shell/" style="font-size: 1.1em; color: #999">shell</a> <a href="/tags/GAN%E7%94%9F%E6%88%90%E5%AF%B9%E6%8A%97%E6%A8%A1%E5%9E%8B/" style="font-size: 1.1em; color: #999">GAN生成对抗模型</a></div></div><div class="card-widget card-archives">
-    <div class="item-headline">
-      <i class="fas fa-archive"></i>
-      <span>归档</span>
-      <a class="card-more-btn" href="/archives/" title="查看更多"><i class="fas fa-angle-right"></i></a>
-    </div>
-    <ul class="card-archive-list">
-  
-      <li class="card-archive-list-item">
-        <a class="card-archive-list-link" href="/archives/2026/05/">
-          <span class="card-archive-list-date">五月 2026</span>
-          <span class="card-archive-list-count">3</span>
-        </a>
-      </li>
-    
-      <li class="card-archive-list-item">
-        <a class="card-archive-list-link" href="/archives/2026/04/">
-          <span class="card-archive-list-date">四月 2026</span>
-          <span class="card-archive-list-count">4</span>
-        </a>
-      </li>
-    
-      <li class="card-archive-list-item">
-        <a class="card-archive-list-link" href="/archives/2026/03/">
-          <span class="card-archive-list-date">三月 2026</span>
-          <span class="card-archive-list-count">18</span>
-        </a>
-      </li>
-    
-      <li class="card-archive-list-item">
-        <a class="card-archive-list-link" href="/archives/2026/01/">
-          <span class="card-archive-list-date">一月 2026</span>
-          <span class="card-archive-list-count">1</span>
-        </a>
-      </li>
-    
-      <li class="card-archive-list-item">
-        <a class="card-archive-list-link" href="/archives/2025/12/">
-          <span class="card-archive-list-date">十二月 2025</span>
-          <span class="card-archive-list-count">159</span>
-        </a>
-      </li>
-    
-      <li class="card-archive-list-item">
-        <a class="card-archive-list-link" href="/archives/2025/08/">
-          <span class="card-archive-list-date">八月 2025</span>
-          <span class="card-archive-list-count">1</span>
-        </a>
-      </li>
-    
-      <li class="card-archive-list-item">
-        <a class="card-archive-list-link" href="/archives/2025/07/">
-          <span class="card-archive-list-date">七月 2025</span>
-          <span class="card-archive-list-count">3</span>
-        </a>
-      </li>
-    
-      <li class="card-archive-list-item">
-        <a class="card-archive-list-link" href="/archives/2025/06/">
-          <span class="card-archive-list-date">六月 2025</span>
-          <span class="card-archive-list-count">8</span>
-        </a>
-      </li>
-    </ul></div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">217</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-11-30T16:05:29.032Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2019 - 2026 By outbreak_sen</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
+<a href="/" >首页</a>
+
+<a href="/publications/" >研究成果</a>
+
+<a href="/notes/" >研究笔记</a>
+
+<a href="/topics/" >专题导读</a>
+
+<a href="/about/" >关于我</a>
+
+</nav>
+<button class="search-trigger" data-open-search aria-label="搜索笔记"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>/</kbd></button>
+</div></header>
+
+<main id="main"><div class="container page-container archive-container"><div class="page-intro"><p class="eyebrow">THE ARCHIVE</p><h1>时间归档<span class="heading-dot">.</span></h1><p>记录每一次阅读、实验与新的理解。</p><a class="text-link" href="/notes/">前往笔记库，按主题筛选 ↗</a></div><div class="notes-list"><article class="note-row" data-note data-title="注意力机制华为笔试" data-type="实验实践" data-topic="算法与编程" data-keywords="算法与编程">
+<div class="note-date"><time datetime="2026-05-21">2026.05.21</time><span>实验实践</span></div>
+<div class="note-main"><a class="note-title" href="/2026/05/21/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E5%8D%8E%E4%B8%BA%E7%AC%94%E8%AF%95/">注意力机制华为笔试</a><p>通信工程师需要对部署在户外的5G基站进行实时健康监控。现收集到一批基站的历史运行数据，包含两个关键指标：设备工作温度（特征 x1x_1x1​）和天线负载系数（特征 $ x_2 $），以及该基站是否发生故障的标签 $ y $（1表示</p><div class="note-meta"><span class="topic-dot"></span><span>算法与编程</span><span class="meta-separator">·</span><span>24 分钟阅读</span></div></div><a class="note-arrow" href="/2026/05/21/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E5%8D%8E%E4%B8%BA%E7%AC%94%E8%AF%95/" aria-label="阅读 注意力机制华为笔试">↗</a>
+</article>
+<article class="note-row" data-note data-title="rangeimageloss" data-type="实验实践" data-topic="点云配准" data-keywords="点云配准">
+<div class="note-date"><time datetime="2026-05-21">2026.05.21</time><span>实验实践</span></div>
+<div class="note-main"><a class="note-title" href="/2026/05/21/rangeimageloss/">rangeimageloss</a><p>论文《Revisiting LiDAR Registration and Reconstruction: A Range Image Perspective》中的做法传统LiDAR数据通常被表示为无序点云，需要构建 k-d 树来查</p><div class="note-meta"><span class="topic-dot"></span><span>点云配准</span><span class="meta-separator">·</span><span>11 分钟阅读</span></div></div><a class="note-arrow" href="/2026/05/21/rangeimageloss/" aria-label="阅读 rangeimageloss">↗</a>
+</article>
+<article class="note-row" data-note data-title="revisitinglidarregistrationandreconstructionarangeimageperspective" data-type="论文阅读" data-topic="点云配准" data-keywords="点云配准">
+<div class="note-date"><time datetime="2026-05-21">2026.05.21</time><span>论文阅读</span></div>
+<div class="note-main"><a class="note-title" href="/2026/05/21/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_RevisitingLiDARRegistrationandReconstructionARangeImagePerspective/">RevisitingLiDARRegistrationandReconstructionARangeImagePerspective</a><p>本文重新审视了旋转式LiDAR的数据形成过程，提出了一种基于柱面距离图像（cylindrical range image）的表征方法，并配套设计了射线方向的投影与反投影模型。该表示法支持从2D到3D的无损转换，可实现快速的2D索引</p><div class="note-meta"><span class="topic-dot"></span><span>点云配准</span><span class="meta-separator">·</span><span>12 分钟阅读</span></div></div><a class="note-arrow" href="/2026/05/21/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_RevisitingLiDARRegistrationandReconstructionARangeImagePerspective/" aria-label="阅读 RevisitingLiDARRegistrationandReconstructionARangeImagePerspective">↗</a>
+</article>
+<article class="note-row" data-note data-title="vggt-ω" data-type="论文阅读" data-topic="MVS" data-keywords="mvs">
+<div class="note-date"><time datetime="2026-05-20">2026.05.20</time><span>论文阅读</span></div>
+<div class="note-main"><a class="note-title" href="/2026/05/20/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_VGGT-%CE%A9/">VGGT-Ω</a><p>VGGT-Ω是一个前馈式重建模型，通过规模化的模型参数和训练数据显著提升了重建精度和效率。论文引入寄存器注意力机制，使用单一密集预测头配合多任务损失，并设计了支持动态场景的高质量数据标注流水线。相比前作VGGT，训练GPU内存降低</p><div class="note-meta"><span class="topic-dot"></span><span>MVS</span><span class="meta-separator">·</span><span>18 分钟阅读</span></div></div><a class="note-arrow" href="/2026/05/20/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_VGGT-%CE%A9/" aria-label="阅读 VGGT-Ω">↗</a>
+</article>
+<article class="note-row" data-note data-title="gomvs" data-type="论文阅读" data-topic="MVS" data-keywords="mvs">
+<div class="note-date"><time datetime="2026-05-15">2026.05.15</time><span>论文阅读</span></div>
+<div class="note-main"><a class="note-title" href="/2026/05/15/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_GoMVS/">GoMVS</a><p>本文提出GoMVS方法，旨在解决多视角立体视觉中代价体聚合时的几何不一致性问题。现有方法在聚合相邻像素的匹配代价时，由于局部几何的渐变特性，相邻代价可能传递不一致的深度线索。核心是设计了几何一致传播（GCP）模块，利用局部几何平滑</p><div class="note-meta"><span class="topic-dot"></span><span>MVS</span><span class="meta-separator">·</span><span>12 分钟阅读</span></div></div><a class="note-arrow" href="/2026/05/15/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_GoMVS/" aria-label="阅读 GoMVS">↗</a>
+</article>
+<article class="note-row" data-note data-title="rap 论文对比的点云配准方法整理" data-type="论文阅读" data-topic="点云配准" data-keywords="点云配准">
+<div class="note-date"><time datetime="2026-05-15">2026.05.15</time><span>论文阅读</span></div>
+<div class="note-main"><a class="note-title" href="/2026/05/15/RAP%20%E8%AE%BA%E6%96%87%E5%AF%B9%E6%AF%94%E7%9A%84%E7%82%B9%E4%BA%91%E9%85%8D%E5%87%86%E6%96%B9%E6%B3%95%E6%95%B4%E7%90%86/">RAP 论文对比的点云配准方法整理</a><p>按发布时间从近到远排序，标注发表时间、会议 / 期刊、适用场景、论文提及特点。</p><div class="note-meta"><span class="topic-dot"></span><span>点云配准</span><span class="meta-separator">·</span><span>2 分钟阅读</span></div></div><a class="note-arrow" href="/2026/05/15/RAP%20%E8%AE%BA%E6%96%87%E5%AF%B9%E6%AF%94%E7%9A%84%E7%82%B9%E4%BA%91%E9%85%8D%E5%87%86%E6%96%B9%E6%B3%95%E6%95%B4%E7%90%86/" aria-label="阅读 RAP 论文对比的点云配准方法整理">↗</a>
+</article>
+<article class="note-row" data-note data-title="pointpillars" data-type="论文阅读" data-topic="三维表示" data-keywords="三维表示">
+<div class="note-date"><time datetime="2026-05-15">2026.05.15</time><span>论文阅读</span></div>
+<div class="note-main"><a class="note-title" href="/2026/05/15/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_PointPillars/">PointPillars</a><p>针对自动驾驶点云目标检测任务，现有固定编码器速度快但精度低，学习型编码器精度高但推理慢。本文提出PointPillars，利用 PointNet 学习垂直柱体（Pillars）点云特征，仅用 2D 卷积构建端到端检测网络；可适配任</p><div class="note-meta"><span class="topic-dot"></span><span>三维表示</span><span class="meta-separator">·</span><span>11 分钟阅读</span></div></div><a class="note-arrow" href="/2026/05/15/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB_PointPillars/" aria-label="阅读 PointPillars">↗</a>
+</article>
+<article class="note-row" data-note data-title="kitti 数据集：rap vs ours 模型对比" data-type="实验实践" data-topic="点云配准" data-keywords="点云配准 kitti">
+<div class="note-date"><time datetime="2026-05-14">2026.05.14</time><span>实验实践</span></div>
+<div class="note-main"><a class="note-title" href="/2026/05/14/KITTI%20%E6%95%B0%E6%8D%AE%E9%9B%86%EF%BC%9ARAP%20vs%20Ours%20%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94/">KITTI 数据集：RAP vs Ours 模型对比</a><p>以下是根据您提供的 JSON 数据整理的 MD 表格，我已将 RAP 模型的数据替换为您提供的 Ours 数据。</p><div class="note-meta"><span class="topic-dot"></span><span>点云配准</span><span class="meta-separator">·</span><span>7 分钟阅读</span></div></div><a class="note-arrow" href="/2026/05/14/KITTI%20%E6%95%B0%E6%8D%AE%E9%9B%86%EF%BC%9ARAP%20vs%20Ours%20%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94/" aria-label="阅读 KITTI 数据集：RAP vs Ours 模型对比">↗</a>
+</article>
+</div><nav class="pagination" aria-label="分页"><span class="page-number current">1</span></nav></div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><div><a class="footer-name" href="/">侯博森 <span>/ Bosen Hou</span></a><p>理解几何，记录探索。</p></div><div class="footer-links"><a href="/archives/">时间归档</a><a href="/tags/">全部标签</a><a href="/atom.xml">RSS</a><a href="/about/#contact">联系我</a></div><p class="footer-credit">© 2026 Bosen Hou<br>Built with Hexo · Academic</p></div></footer>
+
+<dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
+  <div class="search-dialog-head"><h2 id="search-title">搜索研究笔记</h2><button class="icon-button" data-close-search aria-label="关闭搜索">×</button></div>
+  <label class="sr-only" for="global-query">标题、关键词或正文</label>
+  <input type="search" id="global-query" placeholder="搜索标题、关键词或正文…" autocomplete="off">
+  <p class="search-hint" id="search-status" role="status">输入关键词，探索笔记中的内容。</p>
+  <div id="search-results"></div>
+</dialog>
+<button class="back-top" aria-label="回到顶部" title="回到顶部">↑</button>
+</body></html>
